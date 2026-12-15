@@ -15,9 +15,15 @@ import chess.openings.data.offline.OpeningDownloader
 import chess.openings.data.offline.RoomSavedOpeningsRepository
 import chess.openings.data.offline.SavedOpeningsRepository
 import chess.openings.data.offline.WorkManagerDownloadScheduler
+import chess.openings.data.personal.NoteSyncScheduler
+import chess.openings.data.personal.PersonalNoteSyncer
+import chess.openings.data.personal.PersonalNotesRepository
+import chess.openings.data.personal.SyncedPersonalNotesRepository
+import chess.openings.data.personal.WorkManagerNoteSyncScheduler
 import chess.openings.data.remote.AndroidConnectionMonitor
 import chess.openings.data.remote.ConnectionMonitor
 import chess.openings.data.remote.FirebaseAccountRepository
+import chess.openings.data.remote.FirestorePersonalNotes
 import chess.openings.data.remote.createServerClient
 import com.google.firebase.Firebase
 import com.google.firebase.auth.auth
@@ -25,6 +31,8 @@ import com.google.firebase.firestore.firestore
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.launch
 import retrofit2.create
 
 private const val BUILT_IN_NOTES_FILE = "built_in_notes.json"
@@ -59,6 +67,12 @@ object AppContainer {
     lateinit var downloadNotifier: DownloadNotifier
         private set
 
+    lateinit var personalNotes: PersonalNotesRepository
+        private set
+
+    lateinit var noteSyncer: PersonalNoteSyncer
+        private set
+
     fun init(context: Context) {
         val database = OpeningDatabase.create(context.applicationContext)
         val server = createServerClient(BuildConfig.SERVER_URL)
@@ -75,5 +89,13 @@ object AppContainer {
         )
         downloader = OpeningDownloader(database.savedOpeningDao(), notes)
         downloadNotifier = DownloadNotifier(context.applicationContext).also { it.createChannel() }
+        val noteSyncScheduler = WorkManagerNoteSyncScheduler(context.applicationContext)
+        personalNotes = SyncedPersonalNotesRepository(database.personalNoteDao(), accounts, noteSyncScheduler)
+        noteSyncer = PersonalNoteSyncer(database.personalNoteDao(), FirestorePersonalNotes(Firebase.firestore))
+        syncNotesAfterSignIn(noteSyncScheduler)
+    }
+
+    private fun syncNotesAfterSignIn(scheduler: NoteSyncScheduler) {
+        applicationScope.launch { accounts.account.filterNotNull().collect { scheduler.schedule() } }
     }
 }

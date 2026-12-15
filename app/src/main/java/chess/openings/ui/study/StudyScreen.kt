@@ -27,6 +27,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -71,12 +72,28 @@ fun StudyScreen(
     savedOpeningViewModel: SavedOpeningViewModel = viewModel {
         SavedOpeningViewModel(createSavedStateHandle(), AppContainer.savedOpenings)
     },
+    personalNoteViewModel: PersonalNoteViewModel = viewModel {
+        PersonalNoteViewModel(createSavedStateHandle(), AppContainer.personalNotes, AppContainer.accounts)
+    },
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val savedOpening by savedOpeningViewModel.savedOpening.collectAsStateWithLifecycle()
+    val personalNote by personalNoteViewModel.uiState.collectAsStateWithLifecycle()
+    var isEditingNote by rememberSaveable { mutableStateOf(value = false) }
     var areIdeasVisible by rememberSaveable { mutableStateOf(value = true) }
     val visibleIdea = state.boardIdea.takeIf { areIdeasVisible }
     var isMoveListVisible by rememberSaveable { mutableStateOf(value = true) }
+
+    LaunchedEffect(state.playedMoves) { personalNoteViewModel.onPositionShown(state.playedMoves) }
+
+    if (isEditingNote && personalNote.isSignedIn) {
+        PersonalNoteEditor(
+            note = personalNote.note,
+            onSave = { isEditingNote = false; personalNoteViewModel.save(it) },
+            onDelete = { isEditingNote = false; personalNoteViewModel.delete() },
+            onDismiss = { isEditingNote = false },
+        )
+    }
 
     Scaffold(
         topBar = {
@@ -129,6 +146,11 @@ fun StudyScreen(
                         onSignIn = onSignIn,
                     )
                 },
+            )
+            PersonalNoteCard(
+                state = personalNote,
+                onEdit = { isEditingNote = true },
+                onSignIn = onSignIn,
             )
             MovesHeader(isExpanded = isMoveListVisible, onToggle = { isMoveListVisible = !isMoveListVisible })
             if (isMoveListVisible) {

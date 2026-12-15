@@ -23,6 +23,20 @@ service cloud.firestore {
       allow update: if isOwner()
         && hasValidName()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName']);
+
+      match /notes/{noteId} {
+        function hasValidNote() {
+          return request.resource.data.keys().hasOnly(['text', 'updatedAtMillis'])
+            && request.resource.data.text is string
+            && request.resource.data.text.size() > 0
+            && request.resource.data.text.size() <= 500
+            && request.resource.data.updatedAtMillis is int;
+        }
+
+        allow read, delete: if isOwner();
+
+        allow create, update: if isOwner() && hasValidNote();
+      }
     }
   }
 }

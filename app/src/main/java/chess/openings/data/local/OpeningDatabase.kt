@@ -14,8 +14,9 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         AiExplanationEntity::class,
         SavedOpeningEntity::class,
         SavedOpeningPositionEntity::class,
+        PersonalNoteEntity::class,
     ],
-    version = 4,
+    version = 5,
 )
 abstract class OpeningDatabase : RoomDatabase() {
     abstract fun practiceResultDao(): PracticeResultDao
@@ -25,6 +26,8 @@ abstract class OpeningDatabase : RoomDatabase() {
     abstract fun aiExplanationDao(): AiExplanationDao
 
     abstract fun savedOpeningDao(): SavedOpeningDao
+
+    abstract fun personalNoteDao(): PersonalNoteDao
 
     companion object {
         private const val FILE_NAME = "openings.db"
@@ -70,9 +73,26 @@ abstract class OpeningDatabase : RoomDatabase() {
             }
         }
 
+        private val ADD_PERSONAL_NOTES = object : Migration(4, 5) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS `personal_notes` (
+                        `userId` TEXT NOT NULL,
+                        `positionId` TEXT NOT NULL,
+                        `text` TEXT NOT NULL,
+                        `updatedAtMillis` INTEGER NOT NULL,
+                        `syncState` TEXT NOT NULL,
+                        PRIMARY KEY(`userId`, `positionId`)
+                    )
+                    """.trimIndent(),
+                )
+            }
+        }
+
         fun create(context: Context): OpeningDatabase =
             Room.databaseBuilder(context, OpeningDatabase::class.java, FILE_NAME)
-                .addMigrations(ADD_POSITIONS, ADD_AI_EXPLANATIONS, ADD_SAVED_OPENINGS)
+                .addMigrations(ADD_POSITIONS, ADD_AI_EXPLANATIONS, ADD_SAVED_OPENINGS, ADD_PERSONAL_NOTES)
                 .build()
     }
 }
