@@ -29,6 +29,8 @@ class FakeAccountRepository : AccountRepository {
         account.value = null
     }
 
+    override suspend fun loadIdToken(): AccountResult<String> = resultOf { "token" }
+
     override suspend fun loadProfile(): AccountResult<UserProfile> = resultOf { profile }
 
     override suspend fun rename(displayName: String): AccountResult<Unit> = resultOf {

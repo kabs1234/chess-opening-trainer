@@ -6,6 +6,12 @@ import chess.openings.data.OpeningCatalog
 import chess.openings.data.OpeningProgress
 import chess.openings.data.OpeningRepository
 import chess.openings.data.PracticeResult
+import chess.openings.data.account.Account
+import chess.openings.data.account.FakeAccountRepository
+import chess.openings.data.ai.AiError
+import chess.openings.data.ai.AiExplanationRepository
+import chess.openings.data.ai.ExplanationScope
+import chess.openings.data.ai.ExplanationTopic
 import chess.openings.data.notes.BuiltInNotes
 import chess.openings.data.notes.NotesError
 import chess.openings.data.notes.NotesRepository
@@ -58,14 +64,38 @@ class StudyViewModelTest {
         }
     }
 
+    private class FakeAiExplanationRepository : AiExplanationRepository {
+        private val saved = MutableStateFlow<Map<ExplanationTopic, String>>(emptyMap())
+        var nextError: AiError? = null
+        var requested = emptyList<ExplanationTopic>()
+            private set
+
+        override fun observe(topic: ExplanationTopic): Flow<String?> = saved.map { it[topic] }
+
+        override suspend fun generate(topic: ExplanationTopic): AiError? {
+            requested = requested + topic
+            if (nextError == null) saved.update { it + (topic to "AI answer") }
+            return nextError
+        }
+    }
+
     private val dispatcher = StandardTestDispatcher()
     private val notes = FakeNotesRepository()
+    private val ai = FakeAiExplanationRepository()
+    private val accounts = FakeAccountRepository()
+    private val isOnline = MutableStateFlow(true)
     private val viewModel by lazy {
         StudyViewModel(
             savedStateHandle = SavedStateHandle(mapOf(OPENING_ID_ARGUMENT to "italian")),
             repository = CatalogRepository,
             notes = notes,
-            builtInNotes = BuiltInNotes(openings = mapOf("italian" to "Aim at f7."), moves = mapOf("e4" to "Take space.")),
+            builtInNotes = BuiltInNotes(
+                openings = mapOf("italian" to "Aim at f7."),
+                moves = mapOf("e4" to "Take space.", MAIN_LINE.joinToString(" ") to "Both sides have castled."),
+            ),
+            aiExplanations = ai,
+            accounts = accounts,
+            connection = { isOnline },
         )
     }
     private val explanation get() = viewModel.uiState.value.explanation
@@ -119,7 +149,95 @@ class StudyViewModelTest {
         assertEquals(notesFor(listOf("e4")), explanation.notes)
     }
 
+    @Test
+    fun guestsAreAskedToSignInAndSendNoAiRequest() = runTest(dispatcher) {
+        viewModel
+        advanceUntilIdle()
+
+        viewModel.explainWithAi()
+        advanceUntilIdle()
+
+        assertEquals(AiAccess.SIGN_IN_REQUIRED, viewModel.uiState.value.aiAccess)
+        assertTrue(ai.requested.isEmpty())
+    }
+
+    @Test
+    fun aiExplainsTheOpeningAtTheStartAndTheMoveAfterwards() = runTest(dispatcher) {
+        signIn()
+
+        viewModel.explainWithAi()
+        advanceUntilIdle()
+        assertEquals(AiExplanation(text = "AI answer"), explanation.ai)
+
+        viewModel.goForward()
+        advanceUntilIdle()
+        assertEquals(AiExplanation(), explanation.ai)
+        viewModel.explainWithAi()
+        advanceUntilIdle()
+
+        assertEquals(
+            listOf(
+                ExplanationTopic("italian", ExplanationScope.OPENING, MAIN_LINE),
+                ExplanationTopic("italian", ExplanationScope.MOVE, listOf("e4")),
+            ),
+            ai.requested,
+        )
+    }
+
+    @Test
+    fun savedAiAnswersStayReadableOfflineWhileNewOnesAreDisabled() = runTest(dispatcher) {
+        signIn()
+        viewModel.explainWithAi()
+        advanceUntilIdle()
+
+        isOnline.value = false
+        viewModel.goForward()
+        advanceUntilIdle()
+        viewModel.explainWithAi()
+        viewModel.goBack()
+        advanceUntilIdle()
+
+        assertEquals(AiAccess.OFFLINE, viewModel.uiState.value.aiAccess)
+        assertEquals("AI answer", explanation.ai.text)
+        assertEquals(1, ai.requested.size)
+    }
+
+    @Test
+    fun failedAiRequestCanBeRepeated() = runTest(dispatcher) {
+        signIn()
+        ai.nextError = AiError.UNAVAILABLE
+        viewModel.explainWithAi()
+        advanceUntilIdle()
+        assertEquals(AiExplanation(error = AiError.UNAVAILABLE), explanation.ai)
+
+        ai.nextError = null
+        viewModel.explainWithAi()
+        advanceUntilIdle()
+
+        assertEquals(AiExplanation(text = "AI answer"), explanation.ai)
+    }
+
+    @Test
+    fun signingOutHidesAiAnswers() = runTest(dispatcher) {
+        signIn()
+        viewModel.explainWithAi()
+        advanceUntilIdle()
+
+        accounts.signOut()
+        advanceUntilIdle()
+
+        assertNull(explanation.ai.text)
+    }
+
+    private fun signIn() {
+        accounts.account.value = Account("uid", "player@example.com")
+        viewModel
+        dispatcher.scheduler.advanceUntilIdle()
+    }
+
     private companion object {
+        val MAIN_LINE = OpeningCatalog.OPENINGS.first { it.id == "italian" }.lines.first().displayMoves
+
         fun notesFor(moves: List<String>) = PositionNotes(text = "Notes after ${moves.last()}")
     }
 }

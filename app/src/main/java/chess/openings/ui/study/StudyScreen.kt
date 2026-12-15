@@ -56,12 +56,16 @@ import chess.openings.ui.components.lastMoveHighlights
 fun StudyScreen(
     onBack: () -> Unit,
     onPractice: (String) -> Unit,
+    onSignIn: () -> Unit,
     viewModel: StudyViewModel = viewModel {
         StudyViewModel(
             savedStateHandle = createSavedStateHandle(),
             repository = AppContainer.repository,
             notes = AppContainer.notes,
             builtInNotes = AppContainer.builtInNotes,
+            aiExplanations = AppContainer.aiExplanations,
+            accounts = AppContainer.accounts,
+            connection = AppContainer.connection,
         )
     },
 ) {
@@ -98,6 +102,14 @@ fun StudyScreen(
                 title = state.explanationTitle(),
                 explanation = state.explanation,
                 onRetry = viewModel::retryExplanation,
+                aiSection = {
+                    AiExplanationSection(
+                        access = state.aiAccess,
+                        explanation = state.explanation.ai,
+                        onExplain = viewModel::explainWithAi,
+                        onSignIn = onSignIn,
+                    )
+                },
             )
             MovesHeader(isExpanded = isMoveListVisible, onToggle = { isMoveListVisible = !isMoveListVisible })
             if (isMoveListVisible) {

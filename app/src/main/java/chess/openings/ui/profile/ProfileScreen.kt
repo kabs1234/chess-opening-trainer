@@ -88,7 +88,7 @@ private fun GuestCard(onSignInClick: () -> Unit, onSignUpClick: () -> Unit) {
         Text("You're a guest", style = MaterialTheme.typography.titleLarge)
         Text(
             "Study and practice work without an account, and your progress stays on this device. " +
-                "Create an account to have your own profile.",
+                "Create an account to get AI explanations and your own profile.",
             style = MaterialTheme.typography.bodyMedium,
         )
         Button(onClick = onSignUpClick, modifier = Modifier.fillMaxWidth()) { Text("Create account") }

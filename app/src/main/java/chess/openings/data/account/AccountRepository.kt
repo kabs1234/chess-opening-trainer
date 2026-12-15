@@ -36,6 +36,8 @@ interface AccountRepository {
 
     fun signOut()
 
+    suspend fun loadIdToken(): AccountResult<String>
+
     suspend fun loadProfile(): AccountResult<UserProfile>
 
     suspend fun rename(displayName: String): AccountResult<Unit>

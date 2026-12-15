@@ -65,6 +65,11 @@ class FirebaseAccountRepository(
 
     override fun signOut() = auth.signOut()
 
+    override suspend fun loadIdToken(): AccountResult<String> {
+        val user = auth.currentUser ?: return AccountResult.Failure(AccountError.UNKNOWN)
+        return request { checkNotNull(user.getIdToken(false).await().token) { "Firebase returned no token" } }
+    }
+
     override suspend fun loadProfile(): AccountResult<UserProfile> = request {
         val user = requireUser()
         val document = profileDocument(user)

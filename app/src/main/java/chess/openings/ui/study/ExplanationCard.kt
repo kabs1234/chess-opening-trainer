@@ -33,6 +33,7 @@ fun ExplanationCard(
     explanation: MoveExplanation,
     onRetry: () -> Unit,
     modifier: Modifier = Modifier,
+    aiSection: @Composable () -> Unit = {},
 ) {
     Card(
         modifier = modifier.fillMaxWidth(),
@@ -40,7 +41,8 @@ fun ExplanationCard(
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             CardHeader(title, explanation.notes?.score)
-            explanation.idea?.let { Text(it, style = MaterialTheme.typography.bodyLarge) }
+            explanation.idea?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
+            aiSection()
             explanation.notes?.let { WikibooksNote(it) }
             if (explanation.isLoading && explanation.notes == null) LinearProgressIndicator(Modifier.fillMaxWidth())
             explanation.error?.let { DownloadError(it, onRetry) }
@@ -86,7 +88,7 @@ private fun DownloadError(error: NotesError, onRetry: () -> Unit) {
 }
 
 @Composable
-private fun MutedText(text: String, modifier: Modifier = Modifier) {
+internal fun MutedText(text: String, modifier: Modifier = Modifier) {
     Text(
         text,
         style = MaterialTheme.typography.bodyMedium,

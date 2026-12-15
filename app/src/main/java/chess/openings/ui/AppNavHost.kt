@@ -76,6 +76,7 @@ private fun NavGraphBuilder.openingScreens(navController: NavHostController) {
         StudyScreen(
             onBack = { navController.popBackStack() },
             onPractice = { navController.navigate(Routes.practice(it)) },
+            onSignIn = { navController.navigate(Routes.SIGN_IN) },
         )
     }
     composable(Routes.PRACTICE) {
@@ -96,14 +97,14 @@ private fun NavGraphBuilder.accountScreens(navController: NavHostController) {
     composable(Routes.SIGN_IN) {
         SignInScreen(
             onBack = { navController.popBackStack() },
-            onSignedIn = { navController.popBackStack(Routes.PROFILE, inclusive = false) },
+            onSignedIn = { navController.popBackStack() },
             onSignUpClick = { navController.replaceAccountForm(Routes.SIGN_UP) },
         )
     }
     composable(Routes.SIGN_UP) {
         SignUpScreen(
             onBack = { navController.popBackStack() },
-            onSignedIn = { navController.popBackStack(Routes.PROFILE, inclusive = false) },
+            onSignedIn = { navController.popBackStack() },
             onSignInClick = { navController.replaceAccountForm(Routes.SIGN_IN) },
         )
     }
@@ -130,5 +131,5 @@ private fun NavHostController.switchTo(destination: TopLevelDestination) = navig
 }
 
 private fun NavHostController.replaceAccountForm(route: String) = navigate(route) {
-    popUpTo(Routes.PROFILE)
+    currentDestination?.let { popUpTo(it.id) { inclusive = true } }
 }
