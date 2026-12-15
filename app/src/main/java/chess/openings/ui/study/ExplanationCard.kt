@@ -13,9 +13,15 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import chess.openings.data.notes.EngineScore
 import chess.openings.data.notes.NotesError
@@ -26,6 +32,7 @@ import java.util.Locale
 import kotlin.math.abs
 
 private const val CENTIPAWNS_PER_PAWN = 100.0
+private const val COLLAPSED_LINES = 3
 
 @Composable
 fun ExplanationCard(
@@ -73,9 +80,20 @@ private fun CardHeader(title: String, score: EngineScore?) {
 private fun WikibooksNote(notes: PositionNotes) {
     val uriHandler = LocalUriHandler.current
     val text = notes.text ?: return
+    var isExpanded by rememberSaveable(text) { mutableStateOf(value = false) }
+    var isShortened by remember(text) { mutableStateOf(value = false) }
 
     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-    Text(text, style = MaterialTheme.typography.bodyMedium)
+    Text(
+        text,
+        style = MaterialTheme.typography.bodyMedium,
+        maxLines = if (isExpanded) Int.MAX_VALUE else COLLAPSED_LINES,
+        overflow = TextOverflow.Ellipsis,
+        onTextLayout = { if (!isExpanded) isShortened = it.hasVisualOverflow },
+    )
+    if (isShortened || isExpanded) {
+        TextButton(onClick = { isExpanded = !isExpanded }) { Text(if (isExpanded) "Show less" else "Show more") }
+    }
     notes.sourceUrl?.let { url ->
         TextButton(onClick = { uriHandler.openUri(url) }) { Text("From Wikibooks, CC BY-SA. Read more") }
     }
