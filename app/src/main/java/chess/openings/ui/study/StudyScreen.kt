@@ -56,7 +56,14 @@ import chess.openings.ui.components.lastMoveHighlights
 fun StudyScreen(
     onBack: () -> Unit,
     onPractice: (String) -> Unit,
-    viewModel: StudyViewModel = viewModel { StudyViewModel(createSavedStateHandle(), AppContainer.repository) },
+    viewModel: StudyViewModel = viewModel {
+        StudyViewModel(
+            savedStateHandle = createSavedStateHandle(),
+            repository = AppContainer.repository,
+            notes = AppContainer.notes,
+            builtInNotes = AppContainer.builtInNotes,
+        )
+    },
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     var isMoveListVisible by rememberSaveable { mutableStateOf(value = true) }
@@ -87,6 +94,11 @@ fun StudyScreen(
             if (state.opening.lines.size > 1) {
                 LinePicker(lines = state.opening.lines, selectedIndex = state.lineIndex, onSelect = viewModel::selectLine)
             }
+            ExplanationCard(
+                title = state.explanationTitle(),
+                explanation = state.explanation,
+                onRetry = viewModel::retryExplanation,
+            )
             MovesHeader(isExpanded = isMoveListVisible, onToggle = { isMoveListVisible = !isMoveListVisible })
             if (isMoveListVisible) {
                 MoveList(
@@ -98,6 +110,12 @@ fun StudyScreen(
             OpeningSummary(description = state.opening.description, side = state.opening.side)
         }
     }
+}
+
+private fun StudyUiState.explanationTitle(): String {
+    val move = playedMoves.lastOrNull() ?: return "The idea of the opening"
+    val moveNumber = (moveIndex + 1) / 2
+    return if (moveIndex % 2 == 1) "$moveNumber. $move" else "$moveNumber...$move"
 }
 
 @Composable
