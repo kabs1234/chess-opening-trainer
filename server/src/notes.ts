@@ -1,14 +1,10 @@
 import { fetchEvaluation, type Evaluation } from './lichess';
 import type { Position } from './position';
+import type { KeyValueStore } from './store';
 import { fetchNote, type Note } from './wikibooks';
 
 const CACHE_SECONDS = 180 * 24 * 60 * 60;
 const CACHE_PREFIX = 'notes:v1:';
-
-export type NotesStore = {
-  get(key: string): Promise<string | null>;
-  put(key: string, value: string, options: { expirationTtl: number }): Promise<void>;
-};
 
 export type PositionNotes = {
   readonly note: Note | null;
@@ -16,17 +12,14 @@ export type PositionNotes = {
   readonly isComplete: boolean;
 };
 
-export async function loadNotesJson(position: Position, store: NotesStore): Promise<string | undefined> {
+export async function loadNotes(position: Position, store: KeyValueStore): Promise<PositionNotes | undefined> {
   const cacheKey = CACHE_PREFIX + position.moves.join(' ');
   const cached = await store.get(cacheKey);
-  if (cached !== null) return cached;
+  if (cached !== null) return JSON.parse(cached);
 
   const notes = await gatherNotes(position);
-  if (notes === undefined) return undefined;
-
-  const json = JSON.stringify(notes);
-  if (notes.isComplete) await store.put(cacheKey, json, { expirationTtl: CACHE_SECONDS });
-  return json;
+  if (notes?.isComplete) await store.put(cacheKey, JSON.stringify(notes), { expirationTtl: CACHE_SECONDS });
+  return notes;
 }
 
 async function gatherNotes(position: Position): Promise<PositionNotes | undefined> {

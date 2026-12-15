@@ -1,0 +1,102 @@
+import { generateText, type GeminiSettings } from './gemini';
+import { loadNotes } from './notes';
+import { findMoveIdea, findOpening, type Opening } from './openings';
+import { parsePosition, type Position } from './position';
+import { buildMovePrompt, buildOpeningPrompt } from './prompt';
+import type { KeyValueStore } from './store';
+
+const CACHE_PREFIX = 'explanation:v3:';
+const USAGE_PREFIX = 'usage:v1:';
+const SECONDS_PER_DAY = 24 * 60 * 60;
+const FULL_SOURCES_CACHE_SECONDS = 180 * SECONDS_PER_DAY;
+const PARTIAL_SOURCES_CACHE_SECONDS = SECONDS_PER_DAY;
+const USAGE_SECONDS = 2 * SECONDS_PER_DAY;
+const DAILY_LIMIT = 60;
+const MAX_ATTEMPTS = 2;
+const PIECE_MOVE_PATTERN = /\b(?:O-O-O|O-O|[KQRBN][a-h]?[1-8]?x?[a-h][1-8]|[a-h]x[a-h][1-8])/g;
+
+const Scope = { Move: 'move', Opening: 'opening' } as const;
+type Scope = (typeof Scope)[keyof typeof Scope];
+
+export type ExplanationRequest = {
+  readonly openingId: string;
+  readonly opening: Opening;
+  readonly scope: Scope;
+  readonly position: Position;
+};
+
+export type ExplanationEnv = GeminiSettings & { readonly NOTES: KeyValueStore };
+
+export type ExplanationResult =
+  | { readonly kind: 'explained'; readonly text: string }
+  | { readonly kind: 'dailyLimitReached' }
+  | { readonly kind: 'unavailable' };
+
+type Prompt = { readonly text: string; readonly cacheSeconds: number };
+
+export function parseExplanationRequest(searchParams: URLSearchParams): ExplanationRequest | undefined {
+  const openingId = searchParams.get('opening') ?? '';
+  const opening = findOpening(openingId);
+  const scope = Object.values(Scope).find((value) => value === searchParams.get('scope'));
+  const position = parsePosition(searchParams.get('moves'));
+  if (!opening || !scope || !position || findMoveIdea(position.moves) === undefined) return undefined;
+
+  return { openingId, opening, scope, position };
+}
+
+export async function loadExplanation(
+  request: ExplanationRequest,
+  { env, userId }: { readonly env: ExplanationEnv; readonly userId: string },
+): Promise<ExplanationResult> {
+  const cacheKey = `${CACHE_PREFIX}${request.openingId}:${request.scope}:${request.position.moves.join(' ')}`;
+  const cached = await env.NOTES.get(cacheKey);
+  if (cached !== null) return { kind: 'explained', text: cached };
+  if (!(await reserveGeneration(userId, env.NOTES))) return { kind: 'dailyLimitReached' };
+
+  const prompt = await buildPrompt(request, env.NOTES);
+  const text = await generateCheckedText(prompt.text, env);
+  if (text === undefined) return { kind: 'unavailable' };
+
+  await env.NOTES.put(cacheKey, text, { expirationTtl: prompt.cacheSeconds });
+  return { kind: 'explained', text };
+}
+
+async function reserveGeneration(userId: string, store: KeyValueStore): Promise<boolean> {
+  const today = new Date().toISOString().slice(0, 10);
+  const usageKey = `${USAGE_PREFIX}${userId}:${today}`;
+  const usedToday = Number((await store.get(usageKey)) ?? 0);
+  if (usedToday >= DAILY_LIMIT) return false;
+
+  await store.put(usageKey, String(usedToday + 1), { expirationTtl: USAGE_SECONDS });
+  return true;
+}
+
+async function buildPrompt({ opening, scope, position }: ExplanationRequest, store: KeyValueStore): Promise<Prompt> {
+  if (scope === Scope.Opening) {
+    return { text: buildOpeningPrompt(opening, position), cacheSeconds: FULL_SOURCES_CACHE_SECONDS };
+  }
+  const notes = await loadNotes(position, store);
+  return {
+    text: buildMovePrompt({ opening, position, notes }),
+    cacheSeconds: notes?.isComplete ? FULL_SOURCES_CACHE_SECONDS : PARTIAL_SOURCES_CACHE_SECONDS,
+  };
+}
+
+async function generateCheckedText(prompt: string, settings: GeminiSettings): Promise<string | undefined> {
+  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+    try {
+      const text = await generateText(prompt, settings);
+      const inventedMoves = findInventedMoves(text, prompt);
+      if (text !== '' && inventedMoves.length === 0) return text;
+      console.warn('Answer rejected', inventedMoves.join(' ') || 'empty');
+    } catch (error: unknown) {
+      console.warn('Gemini failed', error instanceof Error ? error.message : 'unknown error');
+    }
+  }
+  return undefined;
+}
+
+function findInventedMoves(text: string, prompt: string): ReadonlyArray<string> {
+  const knownMoves = new Set(prompt.match(PIECE_MOVE_PATTERN));
+  return (text.match(PIECE_MOVE_PATTERN) ?? []).filter((move) => !knownMoves.has(move));
+}
