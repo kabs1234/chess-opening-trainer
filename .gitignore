@@ -5,4 +5,5 @@ build/
 *.iml
 out/
 local.properties
-Midterm Project - Android.pdf
+.env
+google-services*.json
