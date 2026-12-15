@@ -33,6 +33,7 @@ fun ExplanationCard(
     explanation: MoveExplanation,
     onRetry: () -> Unit,
     modifier: Modifier = Modifier,
+    legend: @Composable () -> Unit = {},
     aiSection: @Composable () -> Unit = {},
 ) {
     Card(
@@ -42,6 +43,7 @@ fun ExplanationCard(
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             CardHeader(title, explanation.notes?.score)
             explanation.idea?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
+            legend()
             aiSection()
             explanation.notes?.let { WikibooksNote(it) }
             if (explanation.isLoading && explanation.notes == null) LinearProgressIndicator(Modifier.fillMaxWidth())

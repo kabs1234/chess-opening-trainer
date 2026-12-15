@@ -74,11 +74,14 @@ fun StudyScreen(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val savedOpening by savedOpeningViewModel.savedOpening.collectAsStateWithLifecycle()
+    var areIdeasVisible by rememberSaveable { mutableStateOf(value = true) }
+    val visibleIdea = state.boardIdea.takeIf { areIdeasVisible }
     var isMoveListVisible by rememberSaveable { mutableStateOf(value = true) }
 
     Scaffold(
         topBar = {
             AppTopBar(state.opening.name, onBack) {
+                if (state.boardIdea != null) IdeasToggle(areIdeasVisible, onToggle = { areIdeasVisible = !areIdeasVisible })
                 SaveOpeningButton(
                     savedOpening = savedOpening,
                     onSave = savedOpeningViewModel::save,
@@ -94,7 +97,8 @@ fun StudyScreen(
                     board = state.position.pieces,
                     modifier = boardModifier,
                     isFlipped = state.opening.side == PieceColor.BLACK,
-                    highlights = lastMoveHighlights(state.lastMove),
+                    highlights = keySquareHighlights(visibleIdea) + lastMoveHighlights(state.lastMove),
+                    arrows = visibleIdea.toArrows(),
                 )
             },
             footer = {
@@ -116,6 +120,7 @@ fun StudyScreen(
                 title = state.explanationTitle(),
                 explanation = state.explanation,
                 onRetry = viewModel::retryExplanation,
+                legend = { ArrowLegend(visibleIdea) },
                 aiSection = {
                     AiExplanationSection(
                         access = state.aiAccess,

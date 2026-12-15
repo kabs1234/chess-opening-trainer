@@ -40,6 +40,7 @@ private val BOARD_ELEVATION = 4.dp
 
 enum class SquareHighlight(val color: Color) {
     LAST_MOVE(Color(0x80F5F682)),
+    KEY(Color(0x80F2A33A)),
     TARGET(Color.Transparent),
     HINT(Color(0x884FA3E0)),
     SELECTED(Color(0xB3F5F682)),
@@ -56,6 +57,7 @@ fun ChessBoard(
     modifier: Modifier = Modifier,
     isFlipped: Boolean = false,
     highlights: Map<String, SquareHighlight> = emptyMap(),
+    arrows: List<BoardArrow> = emptyList(),
     onSquareClick: ((String) -> Unit)? = null,
 ) {
     val ranks = if (isFlipped) (1..BOARD_SIZE).toList() else (BOARD_SIZE downTo 1).toList()
@@ -88,6 +90,7 @@ fun ChessBoard(
                 }
             }
         }
+        BoardArrows(arrows, isFlipped, Modifier.fillMaxSize())
     }
 }
 

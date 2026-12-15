@@ -11,6 +11,7 @@ import chess.openings.data.ai.AiError
 import chess.openings.data.ai.AiExplanationRepository
 import chess.openings.data.ai.ExplanationScope
 import chess.openings.data.ai.ExplanationTopic
+import chess.openings.data.notes.BoardIdea
 import chess.openings.data.notes.BuiltInNotes
 import chess.openings.data.notes.NotesError
 import chess.openings.data.notes.NotesRepository
@@ -52,6 +53,7 @@ data class StudyUiState(
     val lineIndex: Int = 0,
     val moveIndex: Int = 0,
     val explanation: MoveExplanation = MoveExplanation(),
+    val boardIdea: BoardIdea? = null,
     val aiAccess: AiAccess = AiAccess.NOT_OFFERED,
 ) {
     val line: OpeningLine get() = opening.lines[lineIndex]
@@ -73,7 +75,11 @@ class StudyViewModel(
 ) : ViewModel() {
     private val opening = repository.requireOpening(savedStateHandle)
     private val _uiState = MutableStateFlow(
-        StudyUiState(opening, explanation = MoveExplanation(idea = builtInNotes.openingIdea(opening.id))),
+        StudyUiState(
+            opening = opening,
+            explanation = MoveExplanation(idea = builtInNotes.openingIdea(opening.id)),
+            boardIdea = builtInNotes.boardIdeaFor(opening.id, playedMoves = emptyList()),
+        ),
     )
     val uiState: StateFlow<StudyUiState> = _uiState.asStateFlow()
 
@@ -133,7 +139,10 @@ class StudyViewModel(
         if (changed.playedMoves == state.playedMoves) {
             changed.copy(explanation = state.explanation)
         } else {
-            changed.copy(explanation = MoveExplanation(idea = ideaOf(changed.playedMoves)))
+            changed.copy(
+                explanation = MoveExplanation(idea = ideaOf(changed.playedMoves)),
+                boardIdea = builtInNotes.boardIdeaFor(opening.id, changed.playedMoves),
+            )
         }
     }
 

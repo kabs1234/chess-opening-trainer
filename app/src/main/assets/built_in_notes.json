@@ -1,6 +1,6 @@
 {
   "openings": {
-    "italian": "White develops quickly, castles and points the c4 bishop at f7. After that White supports the centre with c3, then plays d4 at once or keeps it quieter with d3. In the slow lines the b1 knight often travels via d2 and f1 to g3.",
+    "italian": "White develops quickly, castles and points the c4 bishop at f7, then plays c3 to prepare d4. In the slow lines with d3, the b1 knight often travels via d2 and f1 to g3.",
     "ruy-lopez": "White attacks the c6 knight, the piece that defends e5. Black pushes the bishop back with ...a6 and ...b5, and it settles on b3, still looking at f7. White castles, plays Re1 and builds the centre with c3 and d4.",
     "sicilian-najdorf": "Black trades a wing pawn for White's d-pawn and gets the half-open c-file. The move ...a6 keeps White's pieces off b5 and prepares ...b5. Black then challenges the centre with ...e5 or the quieter ...e6.",
     "french-advance": "White's e5 pawn takes space, and the d4 pawn holds it up. Black attacks d4 with ...c5, ...Nc6 and ...Qb6. Black's difficult piece is the light-squared bishop on c8, which is shut in by the e6 pawn.",
@@ -25,7 +25,7 @@
     "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O": "Both kings are safe. White's usual plan is Re1 and bringing the b1 knight round to g3, with d4 in reserve.",
     "e4 e5 Nf3 Nc6 Bc4 Nf6": "The Two Knights Defence. Instead of copying White, Black attacks e4 straight away.",
     "e4 e5 Nf3 Nc6 Bc4 Nf6 d3": "White protects e4 calmly and avoids the sharp play after 4.Ng5.",
-    "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7": "A modest square for the bishop, but it covers g5 and lets Black castle.",
+    "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7": "A modest but solid square for the bishop. It clears the way for Black to castle quickly.",
     "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O": "White castles before choosing a plan. The rook is ready to support e4 from e1.",
     "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O O-O": "Black's king is safe as well. The fight for the centre, with d4 or ...d5, comes next.",
     "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O O-O Re1": "The rook defends e4 and frees f1, so the b1 knight can later pass through d2 and f1.",
@@ -69,5 +69,274 @@
     "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O": "Black puts the king into safety before opening the fight in the centre.",
     "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2": "A calm move that lets White castle. It's the starting point of the Classical Variation.",
     "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5": "Black strikes at d4. If White closes the centre with d5, Black prepares ...f5 and a kingside attack."
+  },
+  "boardIdeas": {
+    "italian": {
+      "plans": ["e2e4", "g1f3", "f1c4"],
+      "keySquares": ["f7"]
+    },
+    "qgd": {
+      "plans": ["d2d4", "c2c4", "b1c3"],
+      "keySquares": ["d5"]
+    },
+    "french-advance": {
+      "plans": ["e7e6", "d7d5", "c7c5"],
+      "keySquares": ["d4"]
+    },
+    "kings-indian": {
+      "plans": ["g8f6", "g7g6", "f8g7"],
+      "keySquares": ["e5"]
+    },
+    "e4": {
+      "controls": ["e4d5", "e4f5"],
+      "plans": ["g1f3"]
+    },
+    "e4 e5": {
+      "controls": ["e5d4", "e5f4"],
+      "plans": ["b8c6"]
+    },
+    "e4 e5 Nf3": {
+      "controls": ["f3e5"],
+      "plans": ["f1c4"],
+      "keySquares": ["e5"]
+    },
+    "e4 e5 Nf3 Nc6": {
+      "controls": ["c6e5", "c6d4"],
+      "plans": ["f8c5"],
+      "keySquares": ["e5"]
+    },
+    "e4 e5 Nf3 Nc6 Bc4": {
+      "controls": ["c4f7"],
+      "plans": ["e1g1"],
+      "keySquares": ["f7"]
+    },
+    "e4 e5 Nf3 Nc6 Bc4 Bc5": {
+      "controls": ["c5f2"],
+      "plans": ["g8f6"],
+      "keySquares": ["f2"]
+    },
+    "e4 e5 Nf3 Nc6 Bc4 Bc5 c3": {
+      "controls": ["c3d4"],
+      "plans": ["d2d4"],
+      "keySquares": ["d4"]
+    },
+    "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6": {
+      "controls": ["f6e4"],
+      "plans": ["e8g8"],
+      "keySquares": ["e4"]
+    },
+    "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3": {
+      "controls": ["d3e4"],
+      "plans": ["e1g1"],
+      "keySquares": ["e4"]
+    },
+    "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6": {
+      "controls": ["d6e5"],
+      "plans": ["e8g8"],
+      "keySquares": ["e5"]
+    },
+    "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O": {
+      "plans": ["f1e1"],
+      "keySquares": ["e4"]
+    },
+    "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O": {
+      "plans": ["b1d2f1g3", "d3d4"],
+      "keySquares": ["d4"]
+    },
+    "e4 e5 Nf3 Nc6 Bc4 Nf6": {
+      "controls": ["f6e4"],
+      "keySquares": ["e4"]
+    },
+    "e4 e5 Nf3 Nc6 Bc4 Nf6 d3": {
+      "controls": ["d3e4"],
+      "plans": ["e1g1"],
+      "keySquares": ["e4"]
+    },
+    "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7": {
+      "plans": ["e8g8"]
+    },
+    "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O": {
+      "plans": ["f1e1"],
+      "keySquares": ["e4"]
+    },
+    "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O O-O": {
+      "plans": ["d3d4", "d7d5"],
+      "keySquares": ["d4", "d5"]
+    },
+    "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O O-O Re1": {
+      "controls": ["e1e4"],
+      "plans": ["b1d2f1"],
+      "keySquares": ["e4"]
+    },
+    "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O O-O Re1 d6": {
+      "controls": ["d6e5"],
+      "keySquares": ["e5"]
+    },
+    "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O O-O Re1 d6 c3": {
+      "controls": ["c3d4"],
+      "plans": ["d3d4"],
+      "keySquares": ["d4"]
+    },
+    "e4 e5 Nf3 d6": {
+      "controls": ["d6e5"],
+      "keySquares": ["e5"]
+    },
+    "e4 e5 Nf3 d6 d4": {
+      "controls": ["d4e5", "f3e5"],
+      "keySquares": ["e5"]
+    },
+    "e4 e5 Nf3 d6 d4 exd4": {
+      "plans": ["f3d4"],
+      "keySquares": ["d4"]
+    },
+    "e4 e5 Nf3 d6 d4 exd4 Nxd4": {
+      "controls": ["d4f5"],
+      "plans": ["b1c3"],
+      "keySquares": ["d4"]
+    },
+    "e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6": {
+      "controls": ["f6e4"],
+      "keySquares": ["e4"]
+    },
+    "e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3": {
+      "controls": ["c3e4", "c3d5"],
+      "keySquares": ["e4"]
+    },
+    "e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7": {
+      "plans": ["e8g8"]
+    },
+    "d4": {
+      "controls": ["d4e5", "d1d4"],
+      "plans": ["c2c4"]
+    },
+    "d4 d5": {
+      "controls": ["d5e4"],
+      "keySquares": ["e4"]
+    },
+    "d4 d5 c4": {
+      "controls": ["c4d5"],
+      "plans": ["b1c3"],
+      "keySquares": ["d5"]
+    },
+    "d4 d5 c4 e6": {
+      "controls": ["e6d5"],
+      "keySquares": ["d5"]
+    },
+    "d4 d5 c4 e6 Nc3": {
+      "controls": ["c3d5", "c4d5"],
+      "plans": ["c1g5"],
+      "keySquares": ["d5"]
+    },
+    "d4 d5 c4 e6 Nc3 Nf6": {
+      "controls": ["f6d5", "f6e4"],
+      "keySquares": ["d5"]
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5": {
+      "controls": ["g5f6"],
+      "keySquares": ["f6", "d8"]
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7": {
+      "controls": ["e7f6"],
+      "plans": ["e8g8"],
+      "keySquares": ["f6"]
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3": {
+      "controls": ["e3d4"],
+      "plans": ["f1d3"],
+      "keySquares": ["d4"]
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O": {
+      "plans": ["c7c5"],
+      "keySquares": ["c5"]
+    },
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3": {
+      "controls": ["f3e5"],
+      "plans": ["a1c1"],
+      "keySquares": ["e5"]
+    },
+    "e4 e6": {
+      "plans": ["d7d5"],
+      "keySquares": ["d5"]
+    },
+    "e4 e6 d4": {
+      "keySquares": ["d4", "e4"]
+    },
+    "e4 e6 d4 d5": {
+      "controls": ["d5e4"],
+      "keySquares": ["e4"]
+    },
+    "e4 e6 d4 d5 e5": {
+      "controls": ["e5f6"],
+      "plans": ["c7c5"],
+      "keySquares": ["d4"]
+    },
+    "e4 e6 d4 d5 e5 c5": {
+      "controls": ["c5d4"],
+      "plans": ["b8c6", "d8b6"],
+      "keySquares": ["d4"]
+    },
+    "e4 e6 d4 d5 e5 c5 c3": {
+      "controls": ["c3d4"],
+      "keySquares": ["d4"]
+    },
+    "e4 e6 d4 d5 e5 c5 c3 Nc6": {
+      "controls": ["c6d4", "c5d4"],
+      "plans": ["d8b6"],
+      "keySquares": ["d4"]
+    },
+    "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3": {
+      "controls": ["f3d4", "f3e5"],
+      "keySquares": ["d4", "e5"]
+    },
+    "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6": {
+      "controls": ["b6b2", "c6d4", "c5d4"],
+      "keySquares": ["d4", "b2"]
+    },
+    "d4 Nf6": {
+      "controls": ["f6e4"],
+      "keySquares": ["e4"]
+    },
+    "d4 Nf6 c4": {
+      "controls": ["c4d5"],
+      "plans": ["b1c3", "e2e4"],
+      "keySquares": ["d5"]
+    },
+    "d4 Nf6 c4 g6": {
+      "plans": ["f8g7"],
+      "keySquares": ["g7"]
+    },
+    "d4 Nf6 c4 g6 Nc3": {
+      "controls": ["c3e4"],
+      "plans": ["e2e4"],
+      "keySquares": ["e4"]
+    },
+    "d4 Nf6 c4 g6 Nc3 Bg7": {
+      "plans": ["e8g8"],
+      "keySquares": ["d4"]
+    },
+    "d4 Nf6 c4 g6 Nc3 Bg7 e4": {
+      "keySquares": ["c4", "d4", "e4"]
+    },
+    "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6": {
+      "controls": ["d6e5"],
+      "plans": ["e7e5"],
+      "keySquares": ["e5"]
+    },
+    "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3": {
+      "controls": ["f3d4", "f3e5"],
+      "keySquares": ["e5"]
+    },
+    "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O": {
+      "plans": ["e7e5"],
+      "keySquares": ["e5"]
+    },
+    "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2": {
+      "plans": ["e1g1"]
+    },
+    "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5": {
+      "controls": ["e5d4"],
+      "plans": ["d4d5", "f7f5"],
+      "keySquares": ["d4"]
+    }
   }
 }
