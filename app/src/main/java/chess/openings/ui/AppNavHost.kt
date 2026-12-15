@@ -24,12 +24,17 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navDeepLink
 import chess.openings.ui.account.SignInScreen
 import chess.openings.ui.account.SignUpScreen
 import chess.openings.ui.list.OpeningListScreen
 import chess.openings.ui.practice.PracticeScreen
 import chess.openings.ui.profile.ProfileScreen
 import chess.openings.ui.study.StudyScreen
+
+private const val STUDY_LINK_PREFIX = "openingtrainer://study/"
+
+fun studyDeepLink(openingId: String): String = STUDY_LINK_PREFIX + openingId
 
 private object Routes {
     const val LIST = "list"
@@ -72,7 +77,10 @@ private fun NavGraphBuilder.openingScreens(navController: NavHostController) {
     composable(Routes.LIST) {
         OpeningListScreen(onOpeningClick = { navController.navigate(Routes.study(it)) })
     }
-    composable(Routes.STUDY) {
+    composable(
+        route = Routes.STUDY,
+        deepLinks = listOf(navDeepLink { uriPattern = studyDeepLink("{$OPENING_ID_ARGUMENT}") }),
+    ) {
         StudyScreen(
             onBack = { navController.popBackStack() },
             onPractice = { navController.navigate(Routes.practice(it)) },

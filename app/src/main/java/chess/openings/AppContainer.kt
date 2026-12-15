@@ -10,6 +10,11 @@ import chess.openings.data.local.RoomOpeningRepository
 import chess.openings.data.notes.BuiltInNotes
 import chess.openings.data.notes.CachedNotesRepository
 import chess.openings.data.notes.NotesRepository
+import chess.openings.data.offline.DownloadNotifier
+import chess.openings.data.offline.OpeningDownloader
+import chess.openings.data.offline.RoomSavedOpeningsRepository
+import chess.openings.data.offline.SavedOpeningsRepository
+import chess.openings.data.offline.WorkManagerDownloadScheduler
 import chess.openings.data.remote.AndroidConnectionMonitor
 import chess.openings.data.remote.ConnectionMonitor
 import chess.openings.data.remote.FirebaseAccountRepository
@@ -45,6 +50,15 @@ object AppContainer {
     lateinit var connection: ConnectionMonitor
         private set
 
+    lateinit var savedOpenings: SavedOpeningsRepository
+        private set
+
+    lateinit var downloader: OpeningDownloader
+        private set
+
+    lateinit var downloadNotifier: DownloadNotifier
+        private set
+
     fun init(context: Context) {
         val database = OpeningDatabase.create(context.applicationContext)
         val server = createServerClient(BuildConfig.SERVER_URL)
@@ -54,5 +68,12 @@ object AppContainer {
         accounts = FirebaseAccountRepository(Firebase.auth, Firebase.firestore)
         aiExplanations = SavedAiExplanationRepository(database.aiExplanationDao(), server.create(), accounts)
         connection = AndroidConnectionMonitor(context.applicationContext)
+        savedOpenings = RoomSavedOpeningsRepository(
+            dao = database.savedOpeningDao(),
+            openings = repository,
+            scheduler = WorkManagerDownloadScheduler(context.applicationContext),
+        )
+        downloader = OpeningDownloader(database.savedOpeningDao(), notes)
+        downloadNotifier = DownloadNotifier(context.applicationContext).also { it.createChannel() }
     }
 }

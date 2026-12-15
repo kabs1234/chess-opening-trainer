@@ -68,11 +68,25 @@ fun StudyScreen(
             connection = AppContainer.connection,
         )
     },
+    savedOpeningViewModel: SavedOpeningViewModel = viewModel {
+        SavedOpeningViewModel(createSavedStateHandle(), AppContainer.savedOpenings)
+    },
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val savedOpening by savedOpeningViewModel.savedOpening.collectAsStateWithLifecycle()
     var isMoveListVisible by rememberSaveable { mutableStateOf(value = true) }
 
-    Scaffold(topBar = { AppTopBar(state.opening.name, onBack) }) { padding ->
+    Scaffold(
+        topBar = {
+            AppTopBar(state.opening.name, onBack) {
+                SaveOpeningButton(
+                    savedOpening = savedOpening,
+                    onSave = savedOpeningViewModel::save,
+                    onRemove = savedOpeningViewModel::remove,
+                )
+            }
+        },
+    ) { padding ->
         BoardWithPanel(
             modifier = Modifier.padding(padding),
             board = { boardModifier ->

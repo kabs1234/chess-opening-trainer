@@ -18,6 +18,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import chess.openings.data.Opening
 import chess.openings.data.OpeningProgress
+import chess.openings.data.offline.DownloadStatus
+import chess.openings.data.offline.SavedOpening
 
 private const val PREVIEW_PLY_COUNT = 6
 
@@ -25,6 +27,7 @@ private const val PREVIEW_PLY_COUNT = 6
 fun OpeningCard(
     opening: Opening,
     progress: OpeningProgress?,
+    savedOpening: SavedOpening?,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -39,7 +42,7 @@ fun OpeningCard(
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(opening.name, style = MaterialTheme.typography.titleMedium)
                 Text(
-                    sideAndLinesText(opening),
+                    listOfNotNull(sideAndLinesText(opening), savedOpening?.label()).joinToString(" · "),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -93,6 +96,12 @@ private fun BestResultPill(bestMistakes: Int) {
             colors = PillColors(MaterialTheme.colorScheme.tertiaryContainer, MaterialTheme.colorScheme.onTertiaryContainer),
         )
     }
+}
+
+private fun SavedOpening.label(): String = when (status) {
+    DownloadStatus.DOWNLOADING -> "Saving $downloadedPositions/$totalPositions"
+    DownloadStatus.READY -> "Saved offline"
+    DownloadStatus.FAILED -> "Saving failed"
 }
 
 private fun sideAndLinesText(opening: Opening): String {

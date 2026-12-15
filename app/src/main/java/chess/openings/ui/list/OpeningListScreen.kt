@@ -1,5 +1,6 @@
 package chess.openings.ui.list
 
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -14,6 +15,7 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
@@ -52,7 +54,7 @@ private val SEARCH_MIN_WIDTH = 320.dp
 @Composable
 fun OpeningListScreen(
     onOpeningClick: (String) -> Unit,
-    viewModel: OpeningListViewModel = viewModel { OpeningListViewModel(AppContainer.repository) },
+    viewModel: OpeningListViewModel = viewModel { OpeningListViewModel(AppContainer.repository, AppContainer.savedOpenings) },
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
@@ -71,15 +73,17 @@ fun OpeningListScreen(
             item(span = { GridItemSpan(maxLineSpan) }) {
                 SearchAndFilters(
                     searchState = viewModel.searchState,
-                    selectedFilter = state.criteria.filter,
+                    criteria = state.criteria,
                     onClearSearch = viewModel::onClearSearch,
                     onFilterSelect = viewModel::onFilterSelected,
+                    onSavedOnlyToggle = viewModel::onSavedOnlyToggled,
                 )
             }
             items(state.items, key = { it.opening.id }) { item ->
                 OpeningCard(
                     opening = item.opening,
                     progress = item.progress,
+                    savedOpening = item.savedOpening,
                     onClick = { onOpeningClick(item.opening.id) },
                 )
             }
@@ -94,9 +98,10 @@ fun OpeningListScreen(
 @Composable
 private fun SearchAndFilters(
     searchState: TextFieldState,
-    selectedFilter: OpeningFilter,
+    criteria: OpeningCriteria,
     onClearSearch: () -> Unit,
     onFilterSelect: (OpeningFilter) -> Unit,
+    onSavedOnlyToggle: () -> Unit,
 ) {
     FlowRow(
         modifier = Modifier.fillMaxWidth(),
@@ -109,7 +114,7 @@ private fun SearchAndFilters(
             onClear = onClearSearch,
             modifier = Modifier.widthIn(min = SEARCH_MIN_WIDTH).weight(1f),
         )
-        FilterRow(selected = selectedFilter, onSelect = onFilterSelect)
+        FilterRow(criteria = criteria, onSelect = onFilterSelect, onSavedOnlyToggle = onSavedOnlyToggle)
     }
 }
 
@@ -136,27 +141,32 @@ private fun SearchField(state: TextFieldState, onClear: () -> Unit, modifier: Mo
 }
 
 @Composable
-private fun FilterRow(selected: OpeningFilter, onSelect: (OpeningFilter) -> Unit) {
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+private fun FilterRow(criteria: OpeningCriteria, onSelect: (OpeningFilter) -> Unit, onSavedOnlyToggle: () -> Unit) {
+    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         OpeningFilter.entries.forEach { filter ->
-            val isSelected = filter == selected
-            FilterChip(
-                selected = isSelected,
-                onClick = { onSelect(filter) },
-                label = { Text(filter.label) },
-                leadingIcon = if (isSelected) {
-                    { Icon(Icons.Filled.Done, contentDescription = null, modifier = Modifier.size(FilterChipDefaults.IconSize)) }
-                } else {
-                    null
-                },
-                colors = FilterChipDefaults.filterChipColors(
-                    selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
-                    selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                    selectedLeadingIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                ),
-            )
+            CheckableChip(label = filter.label, isSelected = filter == criteria.filter, onClick = { onSelect(filter) })
         }
+        CheckableChip(label = "Saved", isSelected = criteria.isSavedOnly, onClick = onSavedOnlyToggle)
     }
+}
+
+@Composable
+private fun CheckableChip(label: String, isSelected: Boolean, onClick: () -> Unit) {
+    FilterChip(
+        selected = isSelected,
+        onClick = onClick,
+        label = { Text(label) },
+        leadingIcon = if (isSelected) {
+            { Icon(Icons.Filled.Done, contentDescription = null, modifier = Modifier.size(FilterChipDefaults.IconSize)) }
+        } else {
+            null
+        },
+        colors = FilterChipDefaults.filterChipColors(
+            selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+            selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer,
+            selectedLeadingIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
+        ),
+    )
 }
 
 @Composable
@@ -174,10 +184,17 @@ private fun EmptyResult(criteria: OpeningCriteria) {
         )
         Text("No openings found", style = MaterialTheme.typography.titleMedium)
         Text(
-            "Nothing matches \"${criteria.searchText}\" in ${criteria.filter.label}. Try another name or move, or switch the filter.",
+            criteria.emptyMessage(),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
         )
     }
+}
+
+private fun OpeningCriteria.emptyMessage(): String = when {
+    !isSavedOnly -> "Nothing matches \"$searchText\" in ${filter.label}. Try another name or move, or switch the filter."
+    searchText.isBlank() && filter == OpeningFilter.ALL ->
+        "You haven't saved any openings yet. Open one and tap the download icon to study it offline."
+    else -> "None of your saved openings match. Change the search or the filters."
 }
