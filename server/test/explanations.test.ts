@@ -4,6 +4,7 @@ import { createEnv, createGeminiAnswer, createToken, PAGE_TEXT, stubUpstreams, w
 
 const ITALIAN_BISHOP = 'opening=italian&scope=move&moves=e4,e5,Nf3,Nc6,Bc4';
 const MOVES_MODE = `${ITALIAN_BISHOP}&mode=moves`;
+const FACTS_MODE = `${ITALIAN_BISHOP}&mode=facts`;
 
 type RequestOptions = { readonly token?: string | undefined; readonly query?: string };
 
@@ -162,5 +163,27 @@ describe('GET /v1/explanations', () => {
     await requestExplanation(env, { token, query: MOVES_MODE });
 
     expect(readPrompts(fetchStub)).toHaveLength(2);
+  });
+
+  it('explains a move from the collected facts without the notes', async () => {
+    const fetchStub = stubUpstreams(workingUpstreams);
+
+    const response = await requestExplanation(createEnv(), { token: await createToken(), query: FACTS_MODE });
+
+    expect(response.status).toBe(200);
+    const [prompt] = readPrompts(fetchStub);
+    expect(prompt).toContain('White moves the bishop from f1 to c4.');
+    expect(prompt).toContain('After the move: Stockfish');
+    expect(prompt).toContain('Most common replies in master games: ');
+    expect(prompt).not.toContain(PAGE_TEXT);
+    expect(prompt).not.toContain('points the c4 bishop at f7');
+  });
+
+  it('rejects invented moves in the facts mode', async () => {
+    stubUpstreams({ ...workingUpstreams, gemini: () => createGeminiAnswer('Next comes Qxh7, winning.') });
+
+    const response = await requestExplanation(createEnv(), { token: await createToken(), query: FACTS_MODE });
+
+    expect(response.status).toBe(503);
   });
 });

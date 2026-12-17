@@ -1,8 +1,10 @@
+import { describeFacts } from './facts';
 import { generateText, type GeminiSettings } from './gemini';
 import { loadNotes } from './notes';
 import { findMoveIdea, findOpening, type Opening } from './openings';
 import { parsePosition, type Position } from './position';
-import { buildMovePrompt, buildMovesOnlyPrompt, buildOpeningPrompt } from './prompt';
+import { findPositionData } from './positionData';
+import { buildFactsPrompt, buildMovePrompt, buildMovesOnlyPrompt, buildOpeningPrompt } from './prompt';
 import type { KeyValueStore } from './store';
 
 const CACHE_PREFIX = 'explanation:v3:';
@@ -18,7 +20,7 @@ const PIECE_MOVE_PATTERN = /\b(?:O-O-O|O-O|[KQRBN][a-h]?[1-8]?x?[a-h][1-8]|[a-h]
 const Scope = { Move: 'move', Opening: 'opening' } as const;
 type Scope = (typeof Scope)[keyof typeof Scope];
 
-const Mode = { Mixed: 'mixed', Moves: 'moves' } as const;
+const Mode = { Mixed: 'mixed', Moves: 'moves', Facts: 'facts' } as const;
 type Mode = (typeof Mode)[keyof typeof Mode];
 
 export type ExplanationRequest = {
@@ -89,6 +91,9 @@ async function buildPrompt(
   if (mode === Mode.Moves) {
     return { text: buildMovesOnlyPrompt(position), cacheSeconds: FULL_SOURCES_CACHE_SECONDS, hasSources: false };
   }
+  if (mode === Mode.Facts) {
+    return { text: buildFactsPrompt(position, gatherFacts(position)), cacheSeconds: FULL_SOURCES_CACHE_SECONDS, hasSources: true };
+  }
   if (scope === Scope.Opening) {
     return { text: buildOpeningPrompt(opening, position), cacheSeconds: FULL_SOURCES_CACHE_SECONDS, hasSources: true };
   }
@@ -98,6 +103,10 @@ async function buildPrompt(
     cacheSeconds: notes?.isComplete ? FULL_SOURCES_CACHE_SECONDS : PARTIAL_SOURCES_CACHE_SECONDS,
     hasSources: true,
   };
+}
+
+function gatherFacts({ moves }: Position): ReadonlyArray<string> {
+  return describeFacts(moves, { before: findPositionData(moves.slice(0, -1)), after: findPositionData(moves) });
 }
 
 async function generateCheckedText(prompt: Prompt, settings: GeminiSettings): Promise<string | undefined> {

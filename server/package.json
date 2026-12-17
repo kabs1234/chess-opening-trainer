@@ -6,7 +6,8 @@
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit && tsc --noEmit -p scripts",
+    "collect": "tsx scripts/collect-position-data.ts"
   },
   "dependencies": {
     "chess.js": "1.4.0",
@@ -14,6 +15,8 @@
   },
   "devDependencies": {
     "@cloudflare/workers-types": "5.20261214.1",
+    "@types/node": "26.6.12",
+    "tsx": "4.23.16",
     "typescript": "7.0.2",
     "vitest": "5.1.2",
     "wrangler": "4.172.1"

@@ -1,0 +1,4417 @@
+{
+  "": {
+    "evaluation": {
+      "centipawns": 19,
+      "depth": 75
+    },
+    "masters": {
+      "white": 958331,
+      "draws": 1346565,
+      "black": 692516,
+      "moves": [
+        {
+          "san": "e4",
+          "white": 431551,
+          "draws": 610338,
+          "black": 326236
+        },
+        {
+          "san": "d4",
+          "white": 342556,
+          "draws": 488326,
+          "black": 239633
+        },
+        {
+          "san": "Nf3",
+          "white": 99692,
+          "draws": 137007,
+          "black": 66600
+        },
+        {
+          "san": "c4",
+          "white": 68689,
+          "draws": 91659,
+          "black": 45968
+        },
+        {
+          "san": "g3",
+          "white": 7322,
+          "draws": 8237,
+          "black": 5210
+        },
+        {
+          "san": "b3",
+          "white": 3831,
+          "draws": 4392,
+          "black": 3414
+        },
+        {
+          "san": "f4",
+          "white": 1940,
+          "draws": 2619,
+          "black": 2345
+        },
+        {
+          "san": "Nc3",
+          "white": 1169,
+          "draws": 1666,
+          "black": 1270
+        },
+        {
+          "san": "b4",
+          "white": 524,
+          "draws": 1070,
+          "black": 675
+        },
+        {
+          "san": "e3",
+          "white": 289,
+          "draws": 329,
+          "black": 319
+        },
+        {
+          "san": "a3",
+          "white": 252,
+          "draws": 365,
+          "black": 258
+        },
+        {
+          "san": "d3",
+          "white": 272,
+          "draws": 269,
+          "black": 288
+        }
+      ]
+    }
+  },
+  "e4": {
+    "evaluation": {
+      "centipawns": 18,
+      "depth": 70
+    },
+    "masters": {
+      "white": 431551,
+      "draws": 610338,
+      "black": 326236,
+      "moves": [
+        {
+          "san": "c5",
+          "white": 194269,
+          "draws": 273851,
+          "black": 159166
+        },
+        {
+          "san": "e5",
+          "white": 94478,
+          "draws": 172904,
+          "black": 65253
+        },
+        {
+          "san": "e6",
+          "white": 55138,
+          "draws": 65586,
+          "black": 37612
+        },
+        {
+          "san": "c6",
+          "white": 35852,
+          "draws": 48754,
+          "black": 27018
+        },
+        {
+          "san": "d6",
+          "white": 17488,
+          "draws": 17026,
+          "black": 11945
+        },
+        {
+          "san": "g6",
+          "white": 13014,
+          "draws": 11809,
+          "black": 11038
+        },
+        {
+          "san": "d5",
+          "white": 9578,
+          "draws": 9282,
+          "black": 6078
+        },
+        {
+          "san": "Nf6",
+          "white": 8058,
+          "draws": 8217,
+          "black": 5591
+        },
+        {
+          "san": "Nc6",
+          "white": 2483,
+          "draws": 2185,
+          "black": 1845
+        },
+        {
+          "san": "b6",
+          "white": 913,
+          "draws": 585,
+          "black": 517
+        },
+        {
+          "san": "a6",
+          "white": 230,
+          "draws": 117,
+          "black": 135
+        },
+        {
+          "san": "g5",
+          "white": 23,
+          "draws": 7,
+          "black": 12
+        }
+      ]
+    }
+  },
+  "e4 e5": {
+    "evaluation": {
+      "centipawns": 22,
+      "depth": 65
+    },
+    "masters": {
+      "white": 94478,
+      "draws": 172904,
+      "black": 65253,
+      "moves": [
+        {
+          "san": "Nf3",
+          "white": 86453,
+          "draws": 162376,
+          "black": 58350
+        },
+        {
+          "san": "Bc4",
+          "white": 3274,
+          "draws": 4183,
+          "black": 2170
+        },
+        {
+          "san": "Nc3",
+          "white": 2565,
+          "draws": 3718,
+          "black": 2213
+        },
+        {
+          "san": "f4",
+          "white": 1467,
+          "draws": 1790,
+          "black": 1732
+        },
+        {
+          "san": "d4",
+          "white": 594,
+          "draws": 701,
+          "black": 668
+        },
+        {
+          "san": "Ne2",
+          "white": 27,
+          "draws": 21,
+          "black": 19
+        },
+        {
+          "san": "Bb5",
+          "white": 20,
+          "draws": 23,
+          "black": 23
+        },
+        {
+          "san": "d3",
+          "white": 16,
+          "draws": 24,
+          "black": 26
+        },
+        {
+          "san": "Qh5",
+          "white": 13,
+          "draws": 21,
+          "black": 15
+        },
+        {
+          "san": "c4",
+          "white": 12,
+          "draws": 6,
+          "black": 21
+        },
+        {
+          "san": "a3",
+          "white": 13,
+          "draws": 15,
+          "black": 2
+        },
+        {
+          "san": "c3",
+          "white": 5,
+          "draws": 8,
+          "black": 6
+        }
+      ]
+    }
+  },
+  "e4 e5 Nf3": {
+    "evaluation": {
+      "centipawns": 18,
+      "depth": 65
+    },
+    "masters": {
+      "white": 86454,
+      "draws": 162377,
+      "black": 58352,
+      "moves": [
+        {
+          "san": "Nc6",
+          "white": 73758,
+          "draws": 137422,
+          "black": 52242
+        },
+        {
+          "san": "Nf6",
+          "white": 9501,
+          "draws": 22439,
+          "black": 4256
+        },
+        {
+          "san": "d6",
+          "white": 2654,
+          "draws": 2293,
+          "black": 1629
+        },
+        {
+          "san": "f5",
+          "white": 255,
+          "draws": 63,
+          "black": 57
+        },
+        {
+          "san": "Qe7",
+          "white": 137,
+          "draws": 93,
+          "black": 74
+        },
+        {
+          "san": "d5",
+          "white": 134,
+          "draws": 62,
+          "black": 92
+        },
+        {
+          "san": "c6",
+          "white": 3,
+          "draws": 4,
+          "black": 2
+        },
+        {
+          "san": "Bc5",
+          "white": 5,
+          "draws": 1,
+          "black": 0
+        },
+        {
+          "san": "f6",
+          "white": 5,
+          "draws": 0,
+          "black": 0
+        },
+        {
+          "san": "g6",
+          "white": 1,
+          "draws": 0,
+          "black": 0
+        },
+        {
+          "san": "b6",
+          "white": 1,
+          "draws": 0,
+          "black": 0
+        }
+      ]
+    }
+  },
+  "e4 e5 Nf3 Nc6": {
+    "evaluation": {
+      "centipawns": 22,
+      "depth": 65
+    },
+    "masters": {
+      "white": 74088,
+      "draws": 137858,
+      "black": 52494,
+      "moves": [
+        {
+          "san": "Bb5",
+          "white": 47651,
+          "draws": 94329,
+          "black": 30675
+        },
+        {
+          "san": "Bc4",
+          "white": 14817,
+          "draws": 24055,
+          "black": 11800
+        },
+        {
+          "san": "d4",
+          "white": 6751,
+          "draws": 10947,
+          "black": 5674
+        },
+        {
+          "san": "Nc3",
+          "white": 4054,
+          "draws": 7561,
+          "black": 3598
+        },
+        {
+          "san": "c3",
+          "white": 510,
+          "draws": 601,
+          "black": 483
+        },
+        {
+          "san": "g3",
+          "white": 139,
+          "draws": 133,
+          "black": 77
+        },
+        {
+          "san": "Be2",
+          "white": 89,
+          "draws": 111,
+          "black": 84
+        },
+        {
+          "san": "d3",
+          "white": 64,
+          "draws": 97,
+          "black": 85
+        },
+        {
+          "san": "h3",
+          "white": 2,
+          "draws": 15,
+          "black": 0
+        },
+        {
+          "san": "c4",
+          "white": 6,
+          "draws": 3,
+          "black": 8
+        },
+        {
+          "san": "a3",
+          "white": 4,
+          "draws": 4,
+          "black": 5
+        },
+        {
+          "san": "b3",
+          "white": 0,
+          "draws": 0,
+          "black": 3
+        }
+      ]
+    }
+  },
+  "e4 e5 Nf3 Nc6 Bc4": {
+    "evaluation": {
+      "centipawns": 7,
+      "depth": 55
+    },
+    "masters": {
+      "white": 15045,
+      "draws": 24281,
+      "black": 11931,
+      "moves": [
+        {
+          "san": "Bc5",
+          "white": 7272,
+          "draws": 13710,
+          "black": 5915
+        },
+        {
+          "san": "Nf6",
+          "white": 6995,
+          "draws": 9890,
+          "black": 5536
+        },
+        {
+          "san": "Be7",
+          "white": 450,
+          "draws": 403,
+          "black": 234
+        },
+        {
+          "san": "d6",
+          "white": 248,
+          "draws": 221,
+          "black": 192
+        },
+        {
+          "san": "g6",
+          "white": 47,
+          "draws": 45,
+          "black": 41
+        },
+        {
+          "san": "h6",
+          "white": 14,
+          "draws": 7,
+          "black": 8
+        },
+        {
+          "san": "f5",
+          "white": 9,
+          "draws": 4,
+          "black": 1
+        },
+        {
+          "san": "a6",
+          "white": 5,
+          "draws": 0,
+          "black": 2
+        },
+        {
+          "san": "Bd6",
+          "white": 2,
+          "draws": 0,
+          "black": 1
+        },
+        {
+          "san": "Nd4",
+          "white": 2,
+          "draws": 0,
+          "black": 0
+        },
+        {
+          "san": "Na5",
+          "white": 1,
+          "draws": 0,
+          "black": 1
+        },
+        {
+          "san": "h5",
+          "white": 0,
+          "draws": 1,
+          "black": 0
+        }
+      ]
+    }
+  },
+  "e4 e5 Nf3 Nc6 Bc4 Bc5": {
+    "evaluation": {
+      "centipawns": 20,
+      "depth": 56
+    },
+    "masters": {
+      "white": 7305,
+      "draws": 13742,
+      "black": 5932,
+      "moves": [
+        {
+          "san": "c3",
+          "white": 3918,
+          "draws": 8013,
+          "black": 3065
+        },
+        {
+          "san": "O-O",
+          "white": 1477,
+          "draws": 2570,
+          "black": 1220
+        },
+        {
+          "san": "d3",
+          "white": 1287,
+          "draws": 2064,
+          "black": 1024
+        },
+        {
+          "san": "b4",
+          "white": 479,
+          "draws": 778,
+          "black": 510
+        },
+        {
+          "san": "Nc3",
+          "white": 108,
+          "draws": 224,
+          "black": 87
+        },
+        {
+          "san": "d4",
+          "white": 20,
+          "draws": 70,
+          "black": 21
+        },
+        {
+          "san": "a4",
+          "white": 6,
+          "draws": 15,
+          "black": 2
+        },
+        {
+          "san": "Qe2",
+          "white": 3,
+          "draws": 4,
+          "black": 1
+        },
+        {
+          "san": "a3",
+          "white": 3,
+          "draws": 4,
+          "black": 1
+        },
+        {
+          "san": "Bb3",
+          "white": 3,
+          "draws": 0,
+          "black": 1
+        },
+        {
+          "san": "h3",
+          "white": 1,
+          "draws": 0,
+          "black": 0
+        }
+      ]
+    }
+  },
+  "e4 e5 Nf3 Nc6 Bc4 Bc5 c3": {
+    "evaluation": {
+      "centipawns": 9,
+      "depth": 57
+    },
+    "masters": {
+      "white": 3918,
+      "draws": 8014,
+      "black": 3065,
+      "moves": [
+        {
+          "san": "Nf6",
+          "white": 3654,
+          "draws": 7843,
+          "black": 2925
+        },
+        {
+          "san": "Qe7",
+          "white": 132,
+          "draws": 76,
+          "black": 64
+        },
+        {
+          "san": "d6",
+          "white": 70,
+          "draws": 61,
+          "black": 42
+        },
+        {
+          "san": "Bb6",
+          "white": 47,
+          "draws": 25,
+          "black": 26
+        },
+        {
+          "san": "Qf6",
+          "white": 12,
+          "draws": 8,
+          "black": 8
+        },
+        {
+          "san": "Nge7",
+          "white": 2,
+          "draws": 0,
+          "black": 0
+        },
+        {
+          "san": "d5",
+          "white": 1,
+          "draws": 0,
+          "black": 0
+        },
+        {
+          "san": "a6",
+          "white": 0,
+          "draws": 1,
+          "black": 0
+        }
+      ]
+    }
+  },
+  "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6": {
+    "evaluation": {
+      "centipawns": 13,
+      "depth": 54
+    },
+    "masters": {
+      "white": 3655,
+      "draws": 7846,
+      "black": 2926,
+      "moves": [
+        {
+          "san": "d3",
+          "white": 2760,
+          "draws": 5893,
+          "black": 2057
+        },
+        {
+          "san": "d4",
+          "white": 758,
+          "draws": 1792,
+          "black": 730
+        },
+        {
+          "san": "b4",
+          "white": 122,
+          "draws": 134,
+          "black": 119
+        },
+        {
+          "san": "Qe2",
+          "white": 9,
+          "draws": 12,
+          "black": 10
+        },
+        {
+          "san": "O-O",
+          "white": 6,
+          "draws": 12,
+          "black": 9
+        },
+        {
+          "san": "Ng5",
+          "white": 0,
+          "draws": 3,
+          "black": 1
+        }
+      ]
+    }
+  },
+  "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3": {
+    "evaluation": {
+      "centipawns": 15,
+      "depth": 54
+    },
+    "masters": {
+      "white": 4177,
+      "draws": 8684,
+      "black": 3142,
+      "moves": [
+        {
+          "san": "d6",
+          "white": 2080,
+          "draws": 4812,
+          "black": 1509
+        },
+        {
+          "san": "a6",
+          "white": 1207,
+          "draws": 1981,
+          "black": 877
+        },
+        {
+          "san": "O-O",
+          "white": 730,
+          "draws": 1529,
+          "black": 628
+        },
+        {
+          "san": "a5",
+          "white": 77,
+          "draws": 254,
+          "black": 73
+        },
+        {
+          "san": "h6",
+          "white": 39,
+          "draws": 73,
+          "black": 31
+        },
+        {
+          "san": "Bb6",
+          "white": 27,
+          "draws": 31,
+          "black": 17
+        },
+        {
+          "san": "Qe7",
+          "white": 7,
+          "draws": 2,
+          "black": 4
+        },
+        {
+          "san": "d5",
+          "white": 7,
+          "draws": 1,
+          "black": 3
+        },
+        {
+          "san": "Be7",
+          "white": 3,
+          "draws": 1,
+          "black": 0
+        }
+      ]
+    }
+  },
+  "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6": {
+    "evaluation": {
+      "centipawns": 18,
+      "depth": 50
+    },
+    "masters": {
+      "white": 2138,
+      "draws": 4892,
+      "black": 1555,
+      "moves": [
+        {
+          "san": "O-O",
+          "white": 1002,
+          "draws": 3119,
+          "black": 713
+        },
+        {
+          "san": "Bb3",
+          "white": 406,
+          "draws": 627,
+          "black": 292
+        },
+        {
+          "san": "Nbd2",
+          "white": 310,
+          "draws": 519,
+          "black": 193
+        },
+        {
+          "san": "Bg5",
+          "white": 157,
+          "draws": 148,
+          "black": 77
+        },
+        {
+          "san": "b4",
+          "white": 86,
+          "draws": 170,
+          "black": 111
+        },
+        {
+          "san": "h3",
+          "white": 86,
+          "draws": 177,
+          "black": 79
+        },
+        {
+          "san": "a4",
+          "white": 82,
+          "draws": 123,
+          "black": 84
+        },
+        {
+          "san": "Qe2",
+          "white": 8,
+          "draws": 3,
+          "black": 5
+        },
+        {
+          "san": "d4",
+          "white": 0,
+          "draws": 2,
+          "black": 0
+        },
+        {
+          "san": "Be3",
+          "white": 1,
+          "draws": 1,
+          "black": 0
+        },
+        {
+          "san": "b3",
+          "white": 0,
+          "draws": 1,
+          "black": 1
+        },
+        {
+          "san": "a3",
+          "white": 0,
+          "draws": 1,
+          "black": 0
+        }
+      ]
+    }
+  },
+  "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O": {
+    "evaluation": {
+      "centipawns": 22,
+      "depth": 55
+    },
+    "masters": {
+      "white": 2361,
+      "draws": 5779,
+      "black": 1742,
+      "moves": [
+        {
+          "san": "O-O",
+          "white": 662,
+          "draws": 2325,
+          "black": 450
+        },
+        {
+          "san": "a6",
+          "white": 868,
+          "draws": 1654,
+          "black": 619
+        },
+        {
+          "san": "a5",
+          "white": 351,
+          "draws": 1054,
+          "black": 307
+        },
+        {
+          "san": "h6",
+          "white": 244,
+          "draws": 501,
+          "black": 208
+        },
+        {
+          "san": "Bb6",
+          "white": 163,
+          "draws": 209,
+          "black": 123
+        },
+        {
+          "san": "Bg4",
+          "white": 48,
+          "draws": 22,
+          "black": 19
+        },
+        {
+          "san": "Qe7",
+          "white": 18,
+          "draws": 9,
+          "black": 13
+        },
+        {
+          "san": "Be6",
+          "white": 5,
+          "draws": 4,
+          "black": 2
+        },
+        {
+          "san": "Bd7",
+          "white": 1,
+          "draws": 1,
+          "black": 0
+        },
+        {
+          "san": "Ng4",
+          "white": 1,
+          "draws": 0,
+          "black": 0
+        },
+        {
+          "san": "Ne7",
+          "white": 0,
+          "draws": 0,
+          "black": 1
+        }
+      ]
+    }
+  },
+  "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O": {
+    "evaluation": {
+      "centipawns": 18,
+      "depth": 55
+    },
+    "masters": {
+      "white": 911,
+      "draws": 3107,
+      "black": 675,
+      "moves": [
+        {
+          "san": "Re1",
+          "white": 198,
+          "draws": 900,
+          "black": 133
+        },
+        {
+          "san": "h3",
+          "white": 207,
+          "draws": 819,
+          "black": 126
+        },
+        {
+          "san": "Nbd2",
+          "white": 163,
+          "draws": 455,
+          "black": 112
+        },
+        {
+          "san": "Bb3",
+          "white": 127,
+          "draws": 331,
+          "black": 116
+        },
+        {
+          "san": "a4",
+          "white": 87,
+          "draws": 246,
+          "black": 90
+        },
+        {
+          "san": "Bg5",
+          "white": 82,
+          "draws": 197,
+          "black": 51
+        },
+        {
+          "san": "b4",
+          "white": 46,
+          "draws": 151,
+          "black": 47
+        },
+        {
+          "san": "Be3",
+          "white": 1,
+          "draws": 5,
+          "black": 0
+        },
+        {
+          "san": "d4",
+          "white": 0,
+          "draws": 1,
+          "black": 0
+        },
+        {
+          "san": "Bd2",
+          "white": 0,
+          "draws": 1,
+          "black": 0
+        },
+        {
+          "san": "Qe2",
+          "white": 0,
+          "draws": 1,
+          "black": 0
+        }
+      ]
+    }
+  },
+  "e4 e5 Nf3 Nc6 Bc4 Nf6": {
+    "evaluation": {
+      "centipawns": 22,
+      "depth": 65
+    },
+    "masters": {
+      "white": 7002,
+      "draws": 9902,
+      "black": 5554,
+      "moves": [
+        {
+          "san": "d3",
+          "white": 5245,
+          "draws": 7485,
+          "black": 3994
+        },
+        {
+          "san": "Ng5",
+          "white": 1184,
+          "draws": 1582,
+          "black": 880
+        },
+        {
+          "san": "d4",
+          "white": 493,
+          "draws": 721,
+          "black": 561
+        },
+        {
+          "san": "Nc3",
+          "white": 24,
+          "draws": 58,
+          "black": 41
+        },
+        {
+          "san": "O-O",
+          "white": 24,
+          "draws": 32,
+          "black": 50
+        },
+        {
+          "san": "Qe2",
+          "white": 32,
+          "draws": 20,
+          "black": 25
+        },
+        {
+          "san": "c3",
+          "white": 0,
+          "draws": 3,
+          "black": 3
+        },
+        {
+          "san": "Ke2",
+          "white": 0,
+          "draws": 1,
+          "black": 0
+        }
+      ]
+    }
+  },
+  "e4 e5 Nf3 Nc6 Bc4 Nf6 d3": {
+    "evaluation": {
+      "centipawns": 9,
+      "depth": 54
+    },
+    "masters": {
+      "white": 5913,
+      "draws": 8260,
+      "black": 4401,
+      "moves": [
+        {
+          "san": "Bc5",
+          "white": 2388,
+          "draws": 4066,
+          "black": 1792
+        },
+        {
+          "san": "Be7",
+          "white": 2386,
+          "draws": 2994,
+          "black": 1595
+        },
+        {
+          "san": "h6",
+          "white": 953,
+          "draws": 1003,
+          "black": 898
+        },
+        {
+          "san": "d5",
+          "white": 148,
+          "draws": 148,
+          "black": 95
+        },
+        {
+          "san": "a6",
+          "white": 6,
+          "draws": 38,
+          "black": 8
+        },
+        {
+          "san": "d6",
+          "white": 19,
+          "draws": 7,
+          "black": 6
+        },
+        {
+          "san": "Qe7",
+          "white": 5,
+          "draws": 0,
+          "black": 6
+        },
+        {
+          "san": "Bb4+",
+          "white": 4,
+          "draws": 2,
+          "black": 0
+        },
+        {
+          "san": "Bd6",
+          "white": 3,
+          "draws": 2,
+          "black": 0
+        },
+        {
+          "san": "g6",
+          "white": 0,
+          "draws": 0,
+          "black": 1
+        },
+        {
+          "san": "Na5",
+          "white": 1,
+          "draws": 0,
+          "black": 0
+        }
+      ]
+    }
+  },
+  "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7": {
+    "evaluation": {
+      "centipawns": 24,
+      "depth": 55
+    },
+    "masters": {
+      "white": 2424,
+      "draws": 3033,
+      "black": 1620,
+      "moves": [
+        {
+          "san": "O-O",
+          "white": 1941,
+          "draws": 2428,
+          "black": 1197
+        },
+        {
+          "san": "Nc3",
+          "white": 176,
+          "draws": 216,
+          "black": 147
+        },
+        {
+          "san": "c3",
+          "white": 154,
+          "draws": 179,
+          "black": 141
+        },
+        {
+          "san": "Bb3",
+          "white": 92,
+          "draws": 142,
+          "black": 74
+        },
+        {
+          "san": "Nbd2",
+          "white": 35,
+          "draws": 35,
+          "black": 26
+        },
+        {
+          "san": "a4",
+          "white": 18,
+          "draws": 19,
+          "black": 18
+        },
+        {
+          "san": "a3",
+          "white": 0,
+          "draws": 7,
+          "black": 8
+        },
+        {
+          "san": "h3",
+          "white": 5,
+          "draws": 4,
+          "black": 3
+        },
+        {
+          "san": "Qe2",
+          "white": 1,
+          "draws": 0,
+          "black": 4
+        },
+        {
+          "san": "Bb5",
+          "white": 2,
+          "draws": 0,
+          "black": 1
+        },
+        {
+          "san": "Bg5",
+          "white": 0,
+          "draws": 1,
+          "black": 1
+        },
+        {
+          "san": "Ng5",
+          "white": 0,
+          "draws": 2,
+          "black": 0
+        }
+      ]
+    }
+  },
+  "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O": {
+    "evaluation": {
+      "centipawns": 5,
+      "depth": 44
+    },
+    "masters": {
+      "white": 2043,
+      "draws": 2518,
+      "black": 1247,
+      "moves": [
+        {
+          "san": "O-O",
+          "white": 1797,
+          "draws": 2317,
+          "black": 1131
+        },
+        {
+          "san": "d6",
+          "white": 241,
+          "draws": 198,
+          "black": 115
+        },
+        {
+          "san": "d5",
+          "white": 4,
+          "draws": 2,
+          "black": 1
+        },
+        {
+          "san": "h6",
+          "white": 1,
+          "draws": 1,
+          "black": 0
+        }
+      ]
+    }
+  },
+  "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O O-O": {
+    "evaluation": {
+      "centipawns": 29,
+      "depth": 50
+    },
+    "masters": {
+      "white": 1797,
+      "draws": 2317,
+      "black": 1131,
+      "moves": [
+        {
+          "san": "Re1",
+          "white": 1050,
+          "draws": 1412,
+          "black": 672
+        },
+        {
+          "san": "Bb3",
+          "white": 256,
+          "draws": 315,
+          "black": 136
+        },
+        {
+          "san": "Nc3",
+          "white": 136,
+          "draws": 217,
+          "black": 90
+        },
+        {
+          "san": "c3",
+          "white": 122,
+          "draws": 154,
+          "black": 100
+        },
+        {
+          "san": "a4",
+          "white": 151,
+          "draws": 127,
+          "black": 72
+        },
+        {
+          "san": "h3",
+          "white": 38,
+          "draws": 51,
+          "black": 26
+        },
+        {
+          "san": "Nbd2",
+          "white": 35,
+          "draws": 33,
+          "black": 25
+        },
+        {
+          "san": "a3",
+          "white": 5,
+          "draws": 4,
+          "black": 7
+        },
+        {
+          "san": "Bg5",
+          "white": 3,
+          "draws": 1,
+          "black": 3
+        },
+        {
+          "san": "Be3",
+          "white": 1,
+          "draws": 1,
+          "black": 0
+        },
+        {
+          "san": "Bb5",
+          "white": 0,
+          "draws": 1,
+          "black": 0
+        },
+        {
+          "san": "Qe2",
+          "white": 0,
+          "draws": 1,
+          "black": 0
+        }
+      ]
+    }
+  },
+  "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O O-O Re1": {
+    "evaluation": {
+      "centipawns": 29,
+      "depth": 38
+    },
+    "masters": {
+      "white": 1050,
+      "draws": 1416,
+      "black": 672,
+      "moves": [
+        {
+          "san": "d6",
+          "white": 1041,
+          "draws": 1409,
+          "black": 667
+        },
+        {
+          "san": "h6",
+          "white": 4,
+          "draws": 4,
+          "black": 3
+        },
+        {
+          "san": "a6",
+          "white": 2,
+          "draws": 1,
+          "black": 2
+        },
+        {
+          "san": "d5",
+          "white": 3,
+          "draws": 1,
+          "black": 0
+        },
+        {
+          "san": "Re8",
+          "white": 0,
+          "draws": 1,
+          "black": 0
+        }
+      ]
+    }
+  },
+  "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O O-O Re1 d6": {
+    "evaluation": {
+      "centipawns": 19,
+      "depth": 55
+    },
+    "masters": {
+      "white": 1055,
+      "draws": 1419,
+      "black": 673,
+      "moves": [
+        {
+          "san": "a4",
+          "white": 695,
+          "draws": 1003,
+          "black": 418
+        },
+        {
+          "san": "c3",
+          "white": 283,
+          "draws": 322,
+          "black": 188
+        },
+        {
+          "san": "a3",
+          "white": 54,
+          "draws": 72,
+          "black": 42
+        },
+        {
+          "san": "Bb3",
+          "white": 14,
+          "draws": 10,
+          "black": 7
+        },
+        {
+          "san": "h3",
+          "white": 5,
+          "draws": 9,
+          "black": 12
+        },
+        {
+          "san": "Nbd2",
+          "white": 4,
+          "draws": 2,
+          "black": 5
+        },
+        {
+          "san": "d4",
+          "white": 0,
+          "draws": 1,
+          "black": 0
+        },
+        {
+          "san": "Nc3",
+          "white": 0,
+          "draws": 0,
+          "black": 1
+        }
+      ]
+    }
+  },
+  "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O O-O Re1 d6 c3": {
+    "evaluation": {
+      "centipawns": 13,
+      "depth": 40
+    },
+    "masters": {
+      "white": 330,
+      "draws": 372,
+      "black": 232,
+      "moves": [
+        {
+          "san": "Na5",
+          "white": 218,
+          "draws": 275,
+          "black": 166
+        },
+        {
+          "san": "h6",
+          "white": 39,
+          "draws": 37,
+          "black": 17
+        },
+        {
+          "san": "Kh8",
+          "white": 15,
+          "draws": 18,
+          "black": 13
+        },
+        {
+          "san": "a6",
+          "white": 14,
+          "draws": 17,
+          "black": 10
+        },
+        {
+          "san": "Bg4",
+          "white": 21,
+          "draws": 9,
+          "black": 10
+        },
+        {
+          "san": "Be6",
+          "white": 12,
+          "draws": 5,
+          "black": 8
+        },
+        {
+          "san": "Nd7",
+          "white": 5,
+          "draws": 8,
+          "black": 4
+        },
+        {
+          "san": "d5",
+          "white": 3,
+          "draws": 0,
+          "black": 0
+        },
+        {
+          "san": "Ne8",
+          "white": 1,
+          "draws": 1,
+          "black": 0
+        },
+        {
+          "san": "Re8",
+          "white": 0,
+          "draws": 1,
+          "black": 0
+        },
+        {
+          "san": "Nh5",
+          "white": 1,
+          "draws": 0,
+          "black": 0
+        },
+        {
+          "san": "Qe8",
+          "white": 0,
+          "draws": 1,
+          "black": 0
+        }
+      ]
+    }
+  },
+  "e4 e5 Nf3 d6": {
+    "evaluation": {
+      "centipawns": 55,
+      "depth": 55
+    },
+    "masters": {
+      "white": 2671,
+      "draws": 2303,
+      "black": 1638,
+      "moves": [
+        {
+          "san": "d4",
+          "white": 2381,
+          "draws": 2030,
+          "black": 1449
+        },
+        {
+          "san": "Bc4",
+          "white": 233,
+          "draws": 212,
+          "black": 145
+        },
+        {
+          "san": "Nc3",
+          "white": 46,
+          "draws": 51,
+          "black": 29
+        },
+        {
+          "san": "c3",
+          "white": 6,
+          "draws": 2,
+          "black": 4
+        },
+        {
+          "san": "g3",
+          "white": 3,
+          "draws": 2,
+          "black": 2
+        },
+        {
+          "san": "h3",
+          "white": 0,
+          "draws": 0,
+          "black": 5
+        },
+        {
+          "san": "d3",
+          "white": 0,
+          "draws": 3,
+          "black": 1
+        },
+        {
+          "san": "Bb5+",
+          "white": 1,
+          "draws": 1,
+          "black": 2
+        },
+        {
+          "san": "c4",
+          "white": 1,
+          "draws": 0,
+          "black": 1
+        },
+        {
+          "san": "b3",
+          "white": 0,
+          "draws": 1,
+          "black": 0
+        },
+        {
+          "san": "Be2",
+          "white": 0,
+          "draws": 1,
+          "black": 0
+        }
+      ]
+    }
+  },
+  "e4 e5 Nf3 d6 d4": {
+    "evaluation": {
+      "centipawns": 58,
+      "depth": 58
+    },
+    "masters": {
+      "white": 2601,
+      "draws": 2156,
+      "black": 1528,
+      "moves": [
+        {
+          "san": "exd4",
+          "white": 1580,
+          "draws": 1487,
+          "black": 1065
+        },
+        {
+          "san": "Nf6",
+          "white": 495,
+          "draws": 369,
+          "black": 246
+        },
+        {
+          "san": "Nd7",
+          "white": 407,
+          "draws": 216,
+          "black": 167
+        },
+        {
+          "san": "Qe7",
+          "white": 41,
+          "draws": 27,
+          "black": 18
+        },
+        {
+          "san": "Nc6",
+          "white": 32,
+          "draws": 28,
+          "black": 13
+        },
+        {
+          "san": "Bg4",
+          "white": 23,
+          "draws": 17,
+          "black": 6
+        },
+        {
+          "san": "f5",
+          "white": 23,
+          "draws": 12,
+          "black": 11
+        },
+        {
+          "san": "f6",
+          "white": 0,
+          "draws": 0,
+          "black": 1
+        },
+        {
+          "san": "Be7",
+          "white": 0,
+          "draws": 0,
+          "black": 1
+        }
+      ]
+    }
+  },
+  "e4 e5 Nf3 d6 d4 exd4": {
+    "evaluation": {
+      "centipawns": 45,
+      "depth": 56
+    },
+    "masters": {
+      "white": 1592,
+      "draws": 1496,
+      "black": 1068,
+      "moves": [
+        {
+          "san": "Nxd4",
+          "white": 1360,
+          "draws": 1266,
+          "black": 898
+        },
+        {
+          "san": "Qxd4",
+          "white": 226,
+          "draws": 225,
+          "black": 162
+        },
+        {
+          "san": "Bc4",
+          "white": 5,
+          "draws": 4,
+          "black": 6
+        },
+        {
+          "san": "c3",
+          "white": 1,
+          "draws": 1,
+          "black": 2
+        }
+      ]
+    }
+  },
+  "e4 e5 Nf3 d6 d4 exd4 Nxd4": {
+    "evaluation": {
+      "centipawns": 50,
+      "depth": 50
+    },
+    "masters": {
+      "white": 1361,
+      "draws": 1267,
+      "black": 900,
+      "moves": [
+        {
+          "san": "Nf6",
+          "white": 1128,
+          "draws": 1121,
+          "black": 795
+        },
+        {
+          "san": "g6",
+          "white": 206,
+          "draws": 126,
+          "black": 97
+        },
+        {
+          "san": "Be7",
+          "white": 13,
+          "draws": 9,
+          "black": 2
+        },
+        {
+          "san": "Nc6",
+          "white": 7,
+          "draws": 4,
+          "black": 5
+        },
+        {
+          "san": "Nd7",
+          "white": 1,
+          "draws": 2,
+          "black": 1
+        },
+        {
+          "san": "d5",
+          "white": 2,
+          "draws": 2,
+          "black": 0
+        },
+        {
+          "san": "Ne7",
+          "white": 1,
+          "draws": 1,
+          "black": 0
+        },
+        {
+          "san": "a6",
+          "white": 1,
+          "draws": 1,
+          "black": 0
+        },
+        {
+          "san": "Bd7",
+          "white": 1,
+          "draws": 0,
+          "black": 0
+        },
+        {
+          "san": "c5",
+          "white": 0,
+          "draws": 1,
+          "black": 0
+        },
+        {
+          "san": "h6",
+          "white": 1,
+          "draws": 0,
+          "black": 0
+        }
+      ]
+    }
+  },
+  "e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6": {
+    "evaluation": {
+      "centipawns": 56,
+      "depth": 50
+    },
+    "masters": {
+      "white": 1129,
+      "draws": 1121,
+      "black": 795,
+      "moves": [
+        {
+          "san": "Nc3",
+          "white": 1098,
+          "draws": 1106,
+          "black": 783
+        },
+        {
+          "san": "f3",
+          "white": 18,
+          "draws": 7,
+          "black": 5
+        },
+        {
+          "san": "Bd3",
+          "white": 11,
+          "draws": 8,
+          "black": 6
+        },
+        {
+          "san": "g3",
+          "white": 1,
+          "draws": 0,
+          "black": 0
+        },
+        {
+          "san": "Bc4",
+          "white": 0,
+          "draws": 0,
+          "black": 1
+        },
+        {
+          "san": "Be2",
+          "white": 1,
+          "draws": 0,
+          "black": 0
+        }
+      ]
+    }
+  },
+  "e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3": {
+    "evaluation": {
+      "centipawns": 51,
+      "depth": 51
+    },
+    "masters": {
+      "white": 1457,
+      "draws": 1402,
+      "black": 979,
+      "moves": [
+        {
+          "san": "Be7",
+          "white": 1343,
+          "draws": 1317,
+          "black": 907
+        },
+        {
+          "san": "g6",
+          "white": 82,
+          "draws": 60,
+          "black": 54
+        },
+        {
+          "san": "Nc6",
+          "white": 17,
+          "draws": 9,
+          "black": 11
+        },
+        {
+          "san": "a6",
+          "white": 3,
+          "draws": 9,
+          "black": 4
+        },
+        {
+          "san": "c6",
+          "white": 4,
+          "draws": 3,
+          "black": 2
+        },
+        {
+          "san": "Nbd7",
+          "white": 1,
+          "draws": 3,
+          "black": 1
+        },
+        {
+          "san": "Bd7",
+          "white": 3,
+          "draws": 1,
+          "black": 0
+        },
+        {
+          "san": "c5",
+          "white": 2,
+          "draws": 0,
+          "black": 0
+        },
+        {
+          "san": "d5",
+          "white": 1,
+          "draws": 0,
+          "black": 0
+        },
+        {
+          "san": "h6",
+          "white": 1,
+          "draws": 0,
+          "black": 0
+        }
+      ]
+    }
+  },
+  "e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7": {
+    "evaluation": {
+      "centipawns": 66,
+      "depth": 50
+    },
+    "masters": {
+      "white": 1352,
+      "draws": 1321,
+      "black": 909,
+      "moves": [
+        {
+          "san": "Be2",
+          "white": 344,
+          "draws": 389,
+          "black": 326
+        },
+        {
+          "san": "g3",
+          "white": 410,
+          "draws": 371,
+          "black": 193
+        },
+        {
+          "san": "Bf4",
+          "white": 365,
+          "draws": 325,
+          "black": 195
+        },
+        {
+          "san": "Bc4",
+          "white": 115,
+          "draws": 125,
+          "black": 92
+        },
+        {
+          "san": "Nde2",
+          "white": 37,
+          "draws": 33,
+          "black": 19
+        },
+        {
+          "san": "Qf3",
+          "white": 29,
+          "draws": 25,
+          "black": 17
+        },
+        {
+          "san": "Bd3",
+          "white": 30,
+          "draws": 18,
+          "black": 22
+        },
+        {
+          "san": "h3",
+          "white": 13,
+          "draws": 12,
+          "black": 17
+        },
+        {
+          "san": "f3",
+          "white": 3,
+          "draws": 12,
+          "black": 11
+        },
+        {
+          "san": "Be3",
+          "white": 2,
+          "draws": 7,
+          "black": 11
+        },
+        {
+          "san": "Bb5+",
+          "white": 0,
+          "draws": 1,
+          "black": 2
+        },
+        {
+          "san": "Rg1",
+          "white": 2,
+          "draws": 0,
+          "black": 1
+        }
+      ]
+    }
+  },
+  "d4": {
+    "evaluation": {
+      "centipawns": 15,
+      "depth": 65
+    },
+    "masters": {
+      "white": 342556,
+      "draws": 488326,
+      "black": 239633,
+      "moves": [
+        {
+          "san": "Nf6",
+          "white": 204608,
+          "draws": 295423,
+          "black": 149899
+        },
+        {
+          "san": "d5",
+          "white": 87365,
+          "draws": 139400,
+          "black": 53320
+        },
+        {
+          "san": "e6",
+          "white": 14651,
+          "draws": 17630,
+          "black": 10503
+        },
+        {
+          "san": "f5",
+          "white": 10482,
+          "draws": 11831,
+          "black": 6707
+        },
+        {
+          "san": "d6",
+          "white": 10174,
+          "draws": 10617,
+          "black": 8214
+        },
+        {
+          "san": "g6",
+          "white": 9286,
+          "draws": 8567,
+          "black": 7318
+        },
+        {
+          "san": "c5",
+          "white": 3741,
+          "draws": 2832,
+          "black": 2392
+        },
+        {
+          "san": "c6",
+          "white": 556,
+          "draws": 884,
+          "black": 301
+        },
+        {
+          "san": "Nc6",
+          "white": 748,
+          "draws": 509,
+          "black": 441
+        },
+        {
+          "san": "b6",
+          "white": 447,
+          "draws": 312,
+          "black": 262
+        },
+        {
+          "san": "b5",
+          "white": 323,
+          "draws": 189,
+          "black": 164
+        },
+        {
+          "san": "a6",
+          "white": 55,
+          "draws": 68,
+          "black": 70
+        }
+      ]
+    }
+  },
+  "d4 d5": {
+    "evaluation": {
+      "centipawns": 27,
+      "depth": 60
+    },
+    "masters": {
+      "white": 87365,
+      "draws": 139401,
+      "black": 53320,
+      "moves": [
+        {
+          "san": "c4",
+          "white": 67360,
+          "draws": 109769,
+          "black": 38574
+        },
+        {
+          "san": "Nf3",
+          "white": 15389,
+          "draws": 23389,
+          "black": 10879
+        },
+        {
+          "san": "Bf4",
+          "white": 2361,
+          "draws": 3408,
+          "black": 1814
+        },
+        {
+          "san": "Bg5",
+          "white": 1000,
+          "draws": 1099,
+          "black": 754
+        },
+        {
+          "san": "Nc3",
+          "white": 849,
+          "draws": 1122,
+          "black": 853
+        },
+        {
+          "san": "e3",
+          "white": 120,
+          "draws": 182,
+          "black": 137
+        },
+        {
+          "san": "g3",
+          "white": 124,
+          "draws": 179,
+          "black": 99
+        },
+        {
+          "san": "c3",
+          "white": 76,
+          "draws": 111,
+          "black": 88
+        },
+        {
+          "san": "e4",
+          "white": 55,
+          "draws": 85,
+          "black": 91
+        },
+        {
+          "san": "a3",
+          "white": 19,
+          "draws": 36,
+          "black": 12
+        },
+        {
+          "san": "f4",
+          "white": 5,
+          "draws": 6,
+          "black": 8
+        },
+        {
+          "san": "Nd2",
+          "white": 5,
+          "draws": 7,
+          "black": 4
+        }
+      ]
+    }
+  },
+  "d4 d5 c4": {
+    "evaluation": {
+      "centipawns": 22,
+      "depth": 60
+    },
+    "masters": {
+      "white": 67368,
+      "draws": 109779,
+      "black": 38575,
+      "moves": [
+        {
+          "san": "c6",
+          "white": 31414,
+          "draws": 58008,
+          "black": 17622
+        },
+        {
+          "san": "e6",
+          "white": 24848,
+          "draws": 36852,
+          "black": 14569
+        },
+        {
+          "san": "dxc4",
+          "white": 8046,
+          "draws": 12472,
+          "black": 4875
+        },
+        {
+          "san": "Nc6",
+          "white": 1679,
+          "draws": 1284,
+          "black": 849
+        },
+        {
+          "san": "e5",
+          "white": 647,
+          "draws": 494,
+          "black": 363
+        },
+        {
+          "san": "Bf5",
+          "white": 477,
+          "draws": 399,
+          "black": 207
+        },
+        {
+          "san": "c5",
+          "white": 153,
+          "draws": 179,
+          "black": 71
+        },
+        {
+          "san": "Nf6",
+          "white": 101,
+          "draws": 87,
+          "black": 18
+        },
+        {
+          "san": "g6",
+          "white": 1,
+          "draws": 0,
+          "black": 1
+        },
+        {
+          "san": "b6",
+          "white": 1,
+          "draws": 1,
+          "black": 0
+        },
+        {
+          "san": "a6",
+          "white": 1,
+          "draws": 1,
+          "black": 0
+        },
+        {
+          "san": "f6",
+          "white": 0,
+          "draws": 1,
+          "black": 0
+        }
+      ]
+    }
+  },
+  "d4 d5 c4 e6": {
+    "evaluation": {
+      "centipawns": 17,
+      "depth": 60
+    },
+    "masters": {
+      "white": 26538,
+      "draws": 38833,
+      "black": 15436,
+      "moves": [
+        {
+          "san": "Nc3",
+          "white": 15353,
+          "draws": 22741,
+          "black": 9415
+        },
+        {
+          "san": "Nf3",
+          "white": 10724,
+          "draws": 15134,
+          "black": 5608
+        },
+        {
+          "san": "g3",
+          "white": 243,
+          "draws": 459,
+          "black": 184
+        },
+        {
+          "san": "cxd5",
+          "white": 173,
+          "draws": 423,
+          "black": 182
+        },
+        {
+          "san": "e3",
+          "white": 37,
+          "draws": 62,
+          "black": 37
+        },
+        {
+          "san": "Bf4",
+          "white": 3,
+          "draws": 10,
+          "black": 5
+        },
+        {
+          "san": "a3",
+          "white": 2,
+          "draws": 1,
+          "black": 3
+        },
+        {
+          "san": "Qc2",
+          "white": 2,
+          "draws": 2,
+          "black": 1
+        },
+        {
+          "san": "e4",
+          "white": 0,
+          "draws": 1,
+          "black": 1
+        },
+        {
+          "san": "Na3",
+          "white": 1,
+          "draws": 0,
+          "black": 0
+        }
+      ]
+    }
+  },
+  "d4 d5 c4 e6 Nc3": {
+    "evaluation": {
+      "centipawns": 22,
+      "depth": 60
+    },
+    "masters": {
+      "white": 18055,
+      "draws": 25872,
+      "black": 10758,
+      "moves": [
+        {
+          "san": "Nf6",
+          "white": 7454,
+          "draws": 11640,
+          "black": 3587
+        },
+        {
+          "san": "c6",
+          "white": 3533,
+          "draws": 5123,
+          "black": 3161
+        },
+        {
+          "san": "Be7",
+          "white": 3109,
+          "draws": 4358,
+          "black": 1540
+        },
+        {
+          "san": "c5",
+          "white": 1968,
+          "draws": 2422,
+          "black": 1009
+        },
+        {
+          "san": "Bb4",
+          "white": 823,
+          "draws": 1123,
+          "black": 735
+        },
+        {
+          "san": "a6",
+          "white": 691,
+          "draws": 808,
+          "black": 489
+        },
+        {
+          "san": "f5",
+          "white": 258,
+          "draws": 151,
+          "black": 93
+        },
+        {
+          "san": "h6",
+          "white": 136,
+          "draws": 158,
+          "black": 96
+        },
+        {
+          "san": "dxc4",
+          "white": 52,
+          "draws": 60,
+          "black": 32
+        },
+        {
+          "san": "Nc6",
+          "white": 20,
+          "draws": 21,
+          "black": 9
+        },
+        {
+          "san": "Ne7",
+          "white": 4,
+          "draws": 4,
+          "black": 3
+        },
+        {
+          "san": "g6",
+          "white": 4,
+          "draws": 3,
+          "black": 2
+        }
+      ]
+    }
+  },
+  "d4 d5 c4 e6 Nc3 Nf6": {
+    "evaluation": {
+      "centipawns": 24,
+      "depth": 65
+    },
+    "masters": {
+      "white": 12019,
+      "draws": 18289,
+      "black": 6089,
+      "moves": [
+        {
+          "san": "cxd5",
+          "white": 6840,
+          "draws": 9433,
+          "black": 3253
+        },
+        {
+          "san": "Bg5",
+          "white": 2621,
+          "draws": 4349,
+          "black": 1412
+        },
+        {
+          "san": "Nf3",
+          "white": 2454,
+          "draws": 4344,
+          "black": 1346
+        },
+        {
+          "san": "Bf4",
+          "white": 66,
+          "draws": 79,
+          "black": 30
+        },
+        {
+          "san": "e3",
+          "white": 29,
+          "draws": 70,
+          "black": 36
+        },
+        {
+          "san": "g3",
+          "white": 9,
+          "draws": 9,
+          "black": 8
+        },
+        {
+          "san": "Qc2",
+          "white": 0,
+          "draws": 3,
+          "black": 0
+        },
+        {
+          "san": "a3",
+          "white": 0,
+          "draws": 1,
+          "black": 1
+        },
+        {
+          "san": "f3",
+          "white": 0,
+          "draws": 0,
+          "black": 1
+        },
+        {
+          "san": "c5",
+          "white": 0,
+          "draws": 0,
+          "black": 1
+        },
+        {
+          "san": "Qb3",
+          "white": 0,
+          "draws": 1,
+          "black": 0
+        },
+        {
+          "san": "Qa4+",
+          "white": 0,
+          "draws": 0,
+          "black": 1
+        }
+      ]
+    }
+  },
+  "d4 d5 c4 e6 Nc3 Nf6 Bg5": {
+    "evaluation": {
+      "centipawns": 0,
+      "depth": 55
+    },
+    "masters": {
+      "white": 2630,
+      "draws": 4359,
+      "black": 1419,
+      "moves": [
+        {
+          "san": "Be7",
+          "white": 1626,
+          "draws": 3121,
+          "black": 860
+        },
+        {
+          "san": "Nbd7",
+          "white": 503,
+          "draws": 639,
+          "black": 280
+        },
+        {
+          "san": "c6",
+          "white": 242,
+          "draws": 290,
+          "black": 125
+        },
+        {
+          "san": "dxc4",
+          "white": 103,
+          "draws": 151,
+          "black": 60
+        },
+        {
+          "san": "Bb4",
+          "white": 96,
+          "draws": 95,
+          "black": 44
+        },
+        {
+          "san": "c5",
+          "white": 55,
+          "draws": 60,
+          "black": 45
+        },
+        {
+          "san": "h6",
+          "white": 4,
+          "draws": 2,
+          "black": 4
+        },
+        {
+          "san": "a6",
+          "white": 0,
+          "draws": 1,
+          "black": 1
+        },
+        {
+          "san": "Bd6",
+          "white": 1,
+          "draws": 0,
+          "black": 0
+        }
+      ]
+    }
+  },
+  "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7": {
+    "evaluation": {
+      "centipawns": 14,
+      "depth": 60
+    },
+    "masters": {
+      "white": 1629,
+      "draws": 3123,
+      "black": 862,
+      "moves": [
+        {
+          "san": "e3",
+          "white": 1195,
+          "draws": 2326,
+          "black": 611
+        },
+        {
+          "san": "Nf3",
+          "white": 308,
+          "draws": 574,
+          "black": 165
+        },
+        {
+          "san": "cxd5",
+          "white": 124,
+          "draws": 213,
+          "black": 85
+        },
+        {
+          "san": "Qc2",
+          "white": 1,
+          "draws": 4,
+          "black": 0
+        },
+        {
+          "san": "Rc1",
+          "white": 1,
+          "draws": 2,
+          "black": 0
+        },
+        {
+          "san": "Bxf6",
+          "white": 0,
+          "draws": 2,
+          "black": 1
+        },
+        {
+          "san": "a3",
+          "white": 0,
+          "draws": 2,
+          "black": 0
+        }
+      ]
+    }
+  },
+  "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3": {
+    "evaluation": {
+      "centipawns": 10,
+      "depth": 48
+    },
+    "masters": {
+      "white": 1212,
+      "draws": 2349,
+      "black": 618,
+      "moves": [
+        {
+          "san": "O-O",
+          "white": 660,
+          "draws": 1334,
+          "black": 317
+        },
+        {
+          "san": "h6",
+          "white": 352,
+          "draws": 711,
+          "black": 218
+        },
+        {
+          "san": "Nbd7",
+          "white": 137,
+          "draws": 228,
+          "black": 62
+        },
+        {
+          "san": "c6",
+          "white": 49,
+          "draws": 56,
+          "black": 12
+        },
+        {
+          "san": "b6",
+          "white": 8,
+          "draws": 7,
+          "black": 2
+        },
+        {
+          "san": "Ne4",
+          "white": 6,
+          "draws": 5,
+          "black": 1
+        },
+        {
+          "san": "a6",
+          "white": 0,
+          "draws": 4,
+          "black": 4
+        },
+        {
+          "san": "dxc4",
+          "white": 0,
+          "draws": 4,
+          "black": 1
+        },
+        {
+          "san": "c5",
+          "white": 0,
+          "draws": 0,
+          "black": 1
+        }
+      ]
+    }
+  },
+  "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O": {
+    "evaluation": {
+      "centipawns": 17,
+      "depth": 58
+    },
+    "masters": {
+      "white": 660,
+      "draws": 1334,
+      "black": 317,
+      "moves": [
+        {
+          "san": "Nf3",
+          "white": 451,
+          "draws": 1082,
+          "black": 231
+        },
+        {
+          "san": "Rc1",
+          "white": 104,
+          "draws": 122,
+          "black": 32
+        },
+        {
+          "san": "cxd5",
+          "white": 48,
+          "draws": 73,
+          "black": 27
+        },
+        {
+          "san": "Qc2",
+          "white": 46,
+          "draws": 48,
+          "black": 18
+        },
+        {
+          "san": "Bd3",
+          "white": 9,
+          "draws": 6,
+          "black": 6
+        },
+        {
+          "san": "Bxf6",
+          "white": 1,
+          "draws": 2,
+          "black": 0
+        },
+        {
+          "san": "Qb3",
+          "white": 1,
+          "draws": 1,
+          "black": 0
+        },
+        {
+          "san": "c5",
+          "white": 0,
+          "draws": 0,
+          "black": 1
+        },
+        {
+          "san": "f4",
+          "white": 0,
+          "draws": 0,
+          "black": 1
+        },
+        {
+          "san": "Be2",
+          "white": 0,
+          "draws": 0,
+          "black": 1
+        }
+      ]
+    }
+  },
+  "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3": {
+    "evaluation": {
+      "centipawns": 9,
+      "depth": 52
+    },
+    "masters": {
+      "white": 2479,
+      "draws": 4659,
+      "black": 1214,
+      "moves": [
+        {
+          "san": "h6",
+          "white": 1211,
+          "draws": 2564,
+          "black": 626
+        },
+        {
+          "san": "Nbd7",
+          "white": 840,
+          "draws": 1521,
+          "black": 404
+        },
+        {
+          "san": "b6",
+          "white": 210,
+          "draws": 283,
+          "black": 125
+        },
+        {
+          "san": "c6",
+          "white": 113,
+          "draws": 147,
+          "black": 23
+        },
+        {
+          "san": "Ne4",
+          "white": 52,
+          "draws": 73,
+          "black": 22
+        },
+        {
+          "san": "a6",
+          "white": 33,
+          "draws": 43,
+          "black": 11
+        },
+        {
+          "san": "dxc4",
+          "white": 10,
+          "draws": 14,
+          "black": 3
+        },
+        {
+          "san": "c5",
+          "white": 6,
+          "draws": 7,
+          "black": 0
+        },
+        {
+          "san": "Nc6",
+          "white": 4,
+          "draws": 6,
+          "black": 0
+        },
+        {
+          "san": "Re8",
+          "white": 0,
+          "draws": 1,
+          "black": 0
+        }
+      ]
+    }
+  },
+  "e4 e6": {
+    "evaluation": {
+      "centipawns": 22,
+      "depth": 60
+    },
+    "masters": {
+      "white": 55138,
+      "draws": 65586,
+      "black": 37612,
+      "moves": [
+        {
+          "san": "d4",
+          "white": 49306,
+          "draws": 59905,
+          "black": 32684
+        },
+        {
+          "san": "d3",
+          "white": 3261,
+          "draws": 3114,
+          "black": 2673
+        },
+        {
+          "san": "Nf3",
+          "white": 836,
+          "draws": 902,
+          "black": 839
+        },
+        {
+          "san": "Qe2",
+          "white": 855,
+          "draws": 702,
+          "black": 627
+        },
+        {
+          "san": "Nc3",
+          "white": 345,
+          "draws": 428,
+          "black": 309
+        },
+        {
+          "san": "b3",
+          "white": 260,
+          "draws": 256,
+          "black": 234
+        },
+        {
+          "san": "f4",
+          "white": 115,
+          "draws": 125,
+          "black": 86
+        },
+        {
+          "san": "c4",
+          "white": 85,
+          "draws": 79,
+          "black": 91
+        },
+        {
+          "san": "g3",
+          "white": 31,
+          "draws": 30,
+          "black": 28
+        },
+        {
+          "san": "e5",
+          "white": 21,
+          "draws": 15,
+          "black": 22
+        },
+        {
+          "san": "c3",
+          "white": 8,
+          "draws": 12,
+          "black": 7
+        },
+        {
+          "san": "Bb5",
+          "white": 4,
+          "draws": 6,
+          "black": 5
+        }
+      ]
+    }
+  },
+  "e4 e6 d4": {
+    "evaluation": {
+      "centipawns": 29,
+      "depth": 55
+    },
+    "masters": {
+      "white": 50738,
+      "draws": 62130,
+      "black": 33582,
+      "moves": [
+        {
+          "san": "d5",
+          "white": 50008,
+          "draws": 61543,
+          "black": 33120
+        },
+        {
+          "san": "c5",
+          "white": 347,
+          "draws": 344,
+          "black": 243
+        },
+        {
+          "san": "b6",
+          "white": 285,
+          "draws": 183,
+          "black": 156
+        },
+        {
+          "san": "a6",
+          "white": 43,
+          "draws": 34,
+          "black": 34
+        },
+        {
+          "san": "d6",
+          "white": 15,
+          "draws": 9,
+          "black": 9
+        },
+        {
+          "san": "Ne7",
+          "white": 12,
+          "draws": 6,
+          "black": 6
+        },
+        {
+          "san": "Nf6",
+          "white": 11,
+          "draws": 6,
+          "black": 3
+        },
+        {
+          "san": "g6",
+          "white": 5,
+          "draws": 2,
+          "black": 5
+        },
+        {
+          "san": "Be7",
+          "white": 3,
+          "draws": 0,
+          "black": 1
+        },
+        {
+          "san": "h6",
+          "white": 1,
+          "draws": 1,
+          "black": 2
+        },
+        {
+          "san": "b5",
+          "white": 1,
+          "draws": 0,
+          "black": 2
+        },
+        {
+          "san": "Nc6",
+          "white": 2,
+          "draws": 1,
+          "black": 0
+        }
+      ]
+    }
+  },
+  "e4 e6 d4 d5": {
+    "evaluation": {
+      "centipawns": 38,
+      "depth": 60
+    },
+    "masters": {
+      "white": 50023,
+      "draws": 61561,
+      "black": 33132,
+      "moves": [
+        {
+          "san": "Nc3",
+          "white": 25864,
+          "draws": 31119,
+          "black": 15946
+        },
+        {
+          "san": "Nd2",
+          "white": 15977,
+          "draws": 19373,
+          "black": 9967
+        },
+        {
+          "san": "e5",
+          "white": 5986,
+          "draws": 5789,
+          "black": 4720
+        },
+        {
+          "san": "exd5",
+          "white": 1680,
+          "draws": 4773,
+          "black": 2088
+        },
+        {
+          "san": "Bd3",
+          "white": 504,
+          "draws": 484,
+          "black": 387
+        },
+        {
+          "san": "Be3",
+          "white": 8,
+          "draws": 12,
+          "black": 11
+        },
+        {
+          "san": "Nf3",
+          "white": 2,
+          "draws": 6,
+          "black": 3
+        },
+        {
+          "san": "c4",
+          "white": 2,
+          "draws": 2,
+          "black": 4
+        },
+        {
+          "san": "f3",
+          "white": 0,
+          "draws": 0,
+          "black": 5
+        },
+        {
+          "san": "Qe2",
+          "white": 0,
+          "draws": 2,
+          "black": 0
+        },
+        {
+          "san": "Ne2",
+          "white": 0,
+          "draws": 1,
+          "black": 0
+        },
+        {
+          "san": "c3",
+          "white": 0,
+          "draws": 0,
+          "black": 1
+        }
+      ]
+    }
+  },
+  "e4 e6 d4 d5 e5": {
+    "evaluation": {
+      "centipawns": 25,
+      "depth": 61
+    },
+    "masters": {
+      "white": 5986,
+      "draws": 5790,
+      "black": 4721,
+      "moves": [
+        {
+          "san": "c5",
+          "white": 5691,
+          "draws": 5585,
+          "black": 4531
+        },
+        {
+          "san": "b6",
+          "white": 164,
+          "draws": 106,
+          "black": 99
+        },
+        {
+          "san": "Bd7",
+          "white": 50,
+          "draws": 46,
+          "black": 44
+        },
+        {
+          "san": "Ne7",
+          "white": 40,
+          "draws": 29,
+          "black": 30
+        },
+        {
+          "san": "Qd7",
+          "white": 22,
+          "draws": 18,
+          "black": 9
+        },
+        {
+          "san": "a6",
+          "white": 6,
+          "draws": 1,
+          "black": 5
+        },
+        {
+          "san": "f5",
+          "white": 3,
+          "draws": 3,
+          "black": 1
+        },
+        {
+          "san": "Nc6",
+          "white": 3,
+          "draws": 0,
+          "black": 1
+        },
+        {
+          "san": "Be7",
+          "white": 2,
+          "draws": 0,
+          "black": 1
+        },
+        {
+          "san": "Bb4+",
+          "white": 1,
+          "draws": 1,
+          "black": 0
+        },
+        {
+          "san": "f6",
+          "white": 2,
+          "draws": 0,
+          "black": 0
+        },
+        {
+          "san": "c6",
+          "white": 2,
+          "draws": 0,
+          "black": 0
+        }
+      ]
+    }
+  },
+  "e4 e6 d4 d5 e5 c5": {
+    "evaluation": {
+      "centipawns": 20,
+      "depth": 60
+    },
+    "masters": {
+      "white": 5691,
+      "draws": 5586,
+      "black": 4531,
+      "moves": [
+        {
+          "san": "c3",
+          "white": 5447,
+          "draws": 5353,
+          "black": 4244
+        },
+        {
+          "san": "Nf3",
+          "white": 162,
+          "draws": 148,
+          "black": 144
+        },
+        {
+          "san": "Qg4",
+          "white": 46,
+          "draws": 32,
+          "black": 64
+        },
+        {
+          "san": "dxc5",
+          "white": 24,
+          "draws": 32,
+          "black": 53
+        },
+        {
+          "san": "Nc3",
+          "white": 1,
+          "draws": 10,
+          "black": 12
+        },
+        {
+          "san": "f4",
+          "white": 6,
+          "draws": 5,
+          "black": 6
+        },
+        {
+          "san": "b4",
+          "white": 2,
+          "draws": 2,
+          "black": 4
+        },
+        {
+          "san": "Be3",
+          "white": 1,
+          "draws": 2,
+          "black": 0
+        },
+        {
+          "san": "Bd3",
+          "white": 0,
+          "draws": 1,
+          "black": 1
+        },
+        {
+          "san": "a3",
+          "white": 2,
+          "draws": 0,
+          "black": 0
+        },
+        {
+          "san": "Nd2",
+          "white": 0,
+          "draws": 1,
+          "black": 0
+        },
+        {
+          "san": "Bb5+",
+          "white": 0,
+          "draws": 0,
+          "black": 1
+        }
+      ]
+    }
+  },
+  "e4 e6 d4 d5 e5 c5 c3": {
+    "evaluation": {
+      "centipawns": 27,
+      "depth": 60
+    },
+    "masters": {
+      "white": 5718,
+      "draws": 5690,
+      "black": 4519,
+      "moves": [
+        {
+          "san": "Nc6",
+          "white": 4167,
+          "draws": 4186,
+          "black": 3265
+        },
+        {
+          "san": "Qb6",
+          "white": 1184,
+          "draws": 1172,
+          "black": 960
+        },
+        {
+          "san": "Bd7",
+          "white": 212,
+          "draws": 198,
+          "black": 184
+        },
+        {
+          "san": "Ne7",
+          "white": 110,
+          "draws": 104,
+          "black": 78
+        },
+        {
+          "san": "Qa5",
+          "white": 24,
+          "draws": 17,
+          "black": 19
+        },
+        {
+          "san": "Nd7",
+          "white": 6,
+          "draws": 4,
+          "black": 5
+        },
+        {
+          "san": "cxd4",
+          "white": 5,
+          "draws": 4,
+          "black": 1
+        },
+        {
+          "san": "Qd7",
+          "white": 5,
+          "draws": 2,
+          "black": 2
+        },
+        {
+          "san": "b6",
+          "white": 2,
+          "draws": 2,
+          "black": 2
+        },
+        {
+          "san": "f5",
+          "white": 1,
+          "draws": 0,
+          "black": 2
+        },
+        {
+          "san": "a6",
+          "white": 1,
+          "draws": 1,
+          "black": 0
+        },
+        {
+          "san": "a5",
+          "white": 1,
+          "draws": 0,
+          "black": 0
+        }
+      ]
+    }
+  },
+  "e4 e6 d4 d5 e5 c5 c3 Nc6": {
+    "evaluation": {
+      "centipawns": 11,
+      "depth": 60
+    },
+    "masters": {
+      "white": 4167,
+      "draws": 4186,
+      "black": 3266,
+      "moves": [
+        {
+          "san": "Nf3",
+          "white": 4069,
+          "draws": 4073,
+          "black": 3172
+        },
+        {
+          "san": "Be3",
+          "white": 76,
+          "draws": 89,
+          "black": 64
+        },
+        {
+          "san": "a3",
+          "white": 5,
+          "draws": 14,
+          "black": 12
+        },
+        {
+          "san": "g3",
+          "white": 11,
+          "draws": 4,
+          "black": 4
+        },
+        {
+          "san": "f4",
+          "white": 0,
+          "draws": 2,
+          "black": 9
+        },
+        {
+          "san": "Ne2",
+          "white": 3,
+          "draws": 1,
+          "black": 3
+        },
+        {
+          "san": "Be2",
+          "white": 2,
+          "draws": 2,
+          "black": 0
+        },
+        {
+          "san": "Bb5",
+          "white": 1,
+          "draws": 0,
+          "black": 1
+        },
+        {
+          "san": "Bd3",
+          "white": 0,
+          "draws": 1,
+          "black": 1
+        }
+      ]
+    }
+  },
+  "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3": {
+    "evaluation": {
+      "centipawns": 22,
+      "depth": 60
+    },
+    "masters": {
+      "white": 4293,
+      "draws": 4272,
+      "black": 3350,
+      "moves": [
+        {
+          "san": "Bd7",
+          "white": 1871,
+          "draws": 1987,
+          "black": 1624
+        },
+        {
+          "san": "Qb6",
+          "white": 1837,
+          "draws": 1727,
+          "black": 1307
+        },
+        {
+          "san": "Nge7",
+          "white": 335,
+          "draws": 338,
+          "black": 216
+        },
+        {
+          "san": "Nh6",
+          "white": 156,
+          "draws": 154,
+          "black": 143
+        },
+        {
+          "san": "cxd4",
+          "white": 35,
+          "draws": 37,
+          "black": 16
+        },
+        {
+          "san": "f6",
+          "white": 29,
+          "draws": 17,
+          "black": 15
+        },
+        {
+          "san": "Qc7",
+          "white": 13,
+          "draws": 8,
+          "black": 15
+        },
+        {
+          "san": "f5",
+          "white": 5,
+          "draws": 1,
+          "black": 6
+        },
+        {
+          "san": "a6",
+          "white": 3,
+          "draws": 0,
+          "black": 3
+        },
+        {
+          "san": "Qa5",
+          "white": 3,
+          "draws": 0,
+          "black": 1
+        },
+        {
+          "san": "Be7",
+          "white": 1,
+          "draws": 2,
+          "black": 0
+        },
+        {
+          "san": "c4",
+          "white": 2,
+          "draws": 0,
+          "black": 0
+        }
+      ]
+    }
+  },
+  "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6": {
+    "evaluation": {
+      "centipawns": 22,
+      "depth": 53
+    },
+    "masters": {
+      "white": 2441,
+      "draws": 2326,
+      "black": 1804,
+      "moves": [
+        {
+          "san": "a3",
+          "white": 1619,
+          "draws": 1665,
+          "black": 1185
+        },
+        {
+          "san": "Be2",
+          "white": 413,
+          "draws": 364,
+          "black": 299
+        },
+        {
+          "san": "Bd3",
+          "white": 345,
+          "draws": 245,
+          "black": 265
+        },
+        {
+          "san": "Na3",
+          "white": 50,
+          "draws": 39,
+          "black": 44
+        },
+        {
+          "san": "g3",
+          "white": 6,
+          "draws": 6,
+          "black": 2
+        },
+        {
+          "san": "dxc5",
+          "white": 3,
+          "draws": 3,
+          "black": 5
+        },
+        {
+          "san": "a4",
+          "white": 2,
+          "draws": 3,
+          "black": 1
+        },
+        {
+          "san": "b4",
+          "white": 2,
+          "draws": 0,
+          "black": 0
+        },
+        {
+          "san": "Qb3",
+          "white": 1,
+          "draws": 0,
+          "black": 1
+        },
+        {
+          "san": "h4",
+          "white": 0,
+          "draws": 1,
+          "black": 0
+        },
+        {
+          "san": "b3",
+          "white": 0,
+          "draws": 0,
+          "black": 1
+        },
+        {
+          "san": "Nbd2",
+          "white": 0,
+          "draws": 0,
+          "black": 1
+        }
+      ]
+    }
+  },
+  "d4 Nf6": {
+    "evaluation": {
+      "centipawns": 15,
+      "depth": 60
+    },
+    "masters": {
+      "white": 204608,
+      "draws": 295423,
+      "black": 149899,
+      "moves": [
+        {
+          "san": "c4",
+          "white": 147696,
+          "draws": 221228,
+          "black": 101802
+        },
+        {
+          "san": "Nf3",
+          "white": 42288,
+          "draws": 56797,
+          "black": 34594
+        },
+        {
+          "san": "Bg5",
+          "white": 8097,
+          "draws": 8986,
+          "black": 6776
+        },
+        {
+          "san": "Bf4",
+          "white": 2556,
+          "draws": 3727,
+          "black": 2651
+        },
+        {
+          "san": "Nc3",
+          "white": 2135,
+          "draws": 2520,
+          "black": 2407
+        },
+        {
+          "san": "g3",
+          "white": 1340,
+          "draws": 1459,
+          "black": 950
+        },
+        {
+          "san": "c3",
+          "white": 336,
+          "draws": 430,
+          "black": 410
+        },
+        {
+          "san": "e3",
+          "white": 81,
+          "draws": 136,
+          "black": 179
+        },
+        {
+          "san": "Nd2",
+          "white": 30,
+          "draws": 62,
+          "black": 38
+        },
+        {
+          "san": "f3",
+          "white": 25,
+          "draws": 37,
+          "black": 42
+        },
+        {
+          "san": "g4",
+          "white": 7,
+          "draws": 11,
+          "black": 15
+        },
+        {
+          "san": "f4",
+          "white": 5,
+          "draws": 6,
+          "black": 18
+        }
+      ]
+    }
+  },
+  "d4 Nf6 c4": {
+    "evaluation": {
+      "centipawns": 16,
+      "depth": 60
+    },
+    "masters": {
+      "white": 148562,
+      "draws": 222999,
+      "black": 102238,
+      "moves": [
+        {
+          "san": "e6",
+          "white": 71696,
+          "draws": 132901,
+          "black": 52844
+        },
+        {
+          "san": "g6",
+          "white": 52788,
+          "draws": 68342,
+          "black": 33784
+        },
+        {
+          "san": "c5",
+          "white": 15548,
+          "draws": 13134,
+          "black": 10038
+        },
+        {
+          "san": "d6",
+          "white": 3876,
+          "draws": 3578,
+          "black": 2610
+        },
+        {
+          "san": "c6",
+          "white": 1371,
+          "draws": 2363,
+          "black": 898
+        },
+        {
+          "san": "e5",
+          "white": 1555,
+          "draws": 1239,
+          "black": 700
+        },
+        {
+          "san": "Nc6",
+          "white": 805,
+          "draws": 685,
+          "black": 590
+        },
+        {
+          "san": "b6",
+          "white": 658,
+          "draws": 574,
+          "black": 621
+        },
+        {
+          "san": "a6",
+          "white": 177,
+          "draws": 106,
+          "black": 133
+        },
+        {
+          "san": "d5",
+          "white": 79,
+          "draws": 71,
+          "black": 19
+        },
+        {
+          "san": "b5",
+          "white": 3,
+          "draws": 3,
+          "black": 0
+        },
+        {
+          "san": "h6",
+          "white": 4,
+          "draws": 1,
+          "black": 0
+        }
+      ]
+    }
+  },
+  "d4 Nf6 c4 g6": {
+    "evaluation": {
+      "centipawns": 28,
+      "depth": 60
+    },
+    "masters": {
+      "white": 53351,
+      "draws": 69041,
+      "black": 34111,
+      "moves": [
+        {
+          "san": "Nc3",
+          "white": 42947,
+          "draws": 54401,
+          "black": 27870
+        },
+        {
+          "san": "g3",
+          "white": 4582,
+          "draws": 6476,
+          "black": 2562
+        },
+        {
+          "san": "Nf3",
+          "white": 4056,
+          "draws": 5715,
+          "black": 2534
+        },
+        {
+          "san": "f3",
+          "white": 1468,
+          "draws": 1964,
+          "black": 963
+        },
+        {
+          "san": "h4",
+          "white": 191,
+          "draws": 340,
+          "black": 102
+        },
+        {
+          "san": "d5",
+          "white": 47,
+          "draws": 49,
+          "black": 37
+        },
+        {
+          "san": "Bg5",
+          "white": 36,
+          "draws": 46,
+          "black": 25
+        },
+        {
+          "san": "e3",
+          "white": 4,
+          "draws": 38,
+          "black": 5
+        },
+        {
+          "san": "Nd2",
+          "white": 11,
+          "draws": 4,
+          "black": 4
+        },
+        {
+          "san": "b3",
+          "white": 1,
+          "draws": 2,
+          "black": 2
+        },
+        {
+          "san": "e4",
+          "white": 1,
+          "draws": 2,
+          "black": 1
+        },
+        {
+          "san": "Bf4",
+          "white": 3,
+          "draws": 0,
+          "black": 1
+        }
+      ]
+    }
+  },
+  "d4 Nf6 c4 g6 Nc3": {
+    "evaluation": {
+      "centipawns": 18,
+      "depth": 55
+    },
+    "masters": {
+      "white": 43457,
+      "draws": 54851,
+      "black": 28127,
+      "moves": [
+        {
+          "san": "Bg7",
+          "white": 30480,
+          "draws": 31783,
+          "black": 19335
+        },
+        {
+          "san": "d5",
+          "white": 12731,
+          "draws": 22845,
+          "black": 8661
+        },
+        {
+          "san": "d6",
+          "white": 142,
+          "draws": 140,
+          "black": 67
+        },
+        {
+          "san": "c5",
+          "white": 101,
+          "draws": 81,
+          "black": 64
+        },
+        {
+          "san": "c6",
+          "white": 1,
+          "draws": 1,
+          "black": 0
+        },
+        {
+          "san": "e5",
+          "white": 1,
+          "draws": 1,
+          "black": 0
+        },
+        {
+          "san": "Nd5",
+          "white": 1,
+          "draws": 0,
+          "black": 0
+        }
+      ]
+    }
+  },
+  "d4 Nf6 c4 g6 Nc3 Bg7": {
+    "evaluation": {
+      "centipawns": 46,
+      "depth": 60
+    },
+    "masters": {
+      "white": 30919,
+      "draws": 32198,
+      "black": 19674,
+      "moves": [
+        {
+          "san": "e4",
+          "white": 28414,
+          "draws": 29577,
+          "black": 17927
+        },
+        {
+          "san": "Nf3",
+          "white": 1638,
+          "draws": 1656,
+          "black": 1124
+        },
+        {
+          "san": "g3",
+          "white": 564,
+          "draws": 664,
+          "black": 405
+        },
+        {
+          "san": "Bg5",
+          "white": 265,
+          "draws": 249,
+          "black": 182
+        },
+        {
+          "san": "Bf4",
+          "white": 22,
+          "draws": 24,
+          "black": 19
+        },
+        {
+          "san": "e3",
+          "white": 7,
+          "draws": 7,
+          "black": 8
+        },
+        {
+          "san": "f3",
+          "white": 3,
+          "draws": 8,
+          "black": 4
+        },
+        {
+          "san": "h4",
+          "white": 2,
+          "draws": 8,
+          "black": 4
+        },
+        {
+          "san": "f4",
+          "white": 1,
+          "draws": 2,
+          "black": 0
+        },
+        {
+          "san": "h3",
+          "white": 1,
+          "draws": 1,
+          "black": 1
+        },
+        {
+          "san": "Qb3",
+          "white": 1,
+          "draws": 1,
+          "black": 0
+        },
+        {
+          "san": "Kd2",
+          "white": 1,
+          "draws": 0,
+          "black": 0
+        }
+      ]
+    }
+  },
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4": {
+    "evaluation": {
+      "centipawns": 40,
+      "depth": 46
+    },
+    "masters": {
+      "white": 28448,
+      "draws": 29607,
+      "black": 17944,
+      "moves": [
+        {
+          "san": "d6",
+          "white": 25886,
+          "draws": 27432,
+          "black": 16178
+        },
+        {
+          "san": "O-O",
+          "white": 2549,
+          "draws": 2170,
+          "black": 1758
+        },
+        {
+          "san": "c5",
+          "white": 10,
+          "draws": 4,
+          "black": 7
+        },
+        {
+          "san": "e6",
+          "white": 3,
+          "draws": 1,
+          "black": 1
+        }
+      ]
+    }
+  },
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6": {
+    "evaluation": {
+      "centipawns": 55,
+      "depth": 55
+    },
+    "masters": {
+      "white": 29294,
+      "draws": 30475,
+      "black": 18100,
+      "moves": [
+        {
+          "san": "Nf3",
+          "white": 10532,
+          "draws": 12929,
+          "black": 6319
+        },
+        {
+          "san": "Be2",
+          "white": 6748,
+          "draws": 6630,
+          "black": 4260
+        },
+        {
+          "san": "f3",
+          "white": 5572,
+          "draws": 5449,
+          "black": 3597
+        },
+        {
+          "san": "h3",
+          "white": 2768,
+          "draws": 2297,
+          "black": 1480
+        },
+        {
+          "san": "f4",
+          "white": 1555,
+          "draws": 1402,
+          "black": 1073
+        },
+        {
+          "san": "Bd3",
+          "white": 1068,
+          "draws": 887,
+          "black": 635
+        },
+        {
+          "san": "Nge2",
+          "white": 724,
+          "draws": 582,
+          "black": 498
+        },
+        {
+          "san": "Bg5",
+          "white": 276,
+          "draws": 214,
+          "black": 172
+        },
+        {
+          "san": "g3",
+          "white": 35,
+          "draws": 48,
+          "black": 44
+        },
+        {
+          "san": "Be3",
+          "white": 9,
+          "draws": 25,
+          "black": 13
+        },
+        {
+          "san": "h4",
+          "white": 5,
+          "draws": 9,
+          "black": 7
+        },
+        {
+          "san": "Bf4",
+          "white": 0,
+          "draws": 1,
+          "black": 1
+        }
+      ]
+    }
+  },
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3": {
+    "evaluation": {
+      "centipawns": 45,
+      "depth": 48
+    },
+    "masters": {
+      "white": 16034,
+      "draws": 18534,
+      "black": 9551,
+      "moves": [
+        {
+          "san": "O-O",
+          "white": 15813,
+          "draws": 18327,
+          "black": 9407
+        },
+        {
+          "san": "Bg4",
+          "white": 143,
+          "draws": 157,
+          "black": 107
+        },
+        {
+          "san": "Nbd7",
+          "white": 23,
+          "draws": 12,
+          "black": 16
+        },
+        {
+          "san": "c5",
+          "white": 23,
+          "draws": 17,
+          "black": 7
+        },
+        {
+          "san": "c6",
+          "white": 8,
+          "draws": 6,
+          "black": 6
+        },
+        {
+          "san": "e5",
+          "white": 9,
+          "draws": 7,
+          "black": 4
+        },
+        {
+          "san": "Na6",
+          "white": 9,
+          "draws": 4,
+          "black": 2
+        },
+        {
+          "san": "Nc6",
+          "white": 5,
+          "draws": 2,
+          "black": 2
+        },
+        {
+          "san": "a6",
+          "white": 1,
+          "draws": 2,
+          "black": 0
+        }
+      ]
+    }
+  },
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O": {
+    "evaluation": {
+      "centipawns": 44,
+      "depth": 60
+    },
+    "masters": {
+      "white": 20509,
+      "draws": 23480,
+      "black": 12460,
+      "moves": [
+        {
+          "san": "Be2",
+          "white": 17200,
+          "draws": 20131,
+          "black": 10630
+        },
+        {
+          "san": "h3",
+          "white": 2896,
+          "draws": 2890,
+          "black": 1535
+        },
+        {
+          "san": "Be3",
+          "white": 265,
+          "draws": 336,
+          "black": 172
+        },
+        {
+          "san": "Bd3",
+          "white": 86,
+          "draws": 66,
+          "black": 57
+        },
+        {
+          "san": "Bg5",
+          "white": 40,
+          "draws": 31,
+          "black": 31
+        },
+        {
+          "san": "g3",
+          "white": 13,
+          "draws": 19,
+          "black": 28
+        },
+        {
+          "san": "d5",
+          "white": 3,
+          "draws": 2,
+          "black": 1
+        },
+        {
+          "san": "Bf4",
+          "white": 2,
+          "draws": 0,
+          "black": 1
+        },
+        {
+          "san": "a3",
+          "white": 2,
+          "draws": 1,
+          "black": 0
+        },
+        {
+          "san": "Rb1",
+          "white": 1,
+          "draws": 1,
+          "black": 0
+        },
+        {
+          "san": "Ne2",
+          "white": 0,
+          "draws": 1,
+          "black": 1
+        },
+        {
+          "san": "Ng5",
+          "white": 0,
+          "draws": 1,
+          "black": 0
+        }
+      ]
+    }
+  },
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2": {
+    "evaluation": {
+      "centipawns": 45,
+      "depth": 55
+    },
+    "masters": {
+      "white": 20270,
+      "draws": 23465,
+      "black": 12684,
+      "moves": [
+        {
+          "san": "e5",
+          "white": 15618,
+          "draws": 18998,
+          "black": 9328
+        },
+        {
+          "san": "Nbd7",
+          "white": 1207,
+          "draws": 1089,
+          "black": 1054
+        },
+        {
+          "san": "Na6",
+          "white": 1129,
+          "draws": 1179,
+          "black": 965
+        },
+        {
+          "san": "Bg4",
+          "white": 922,
+          "draws": 895,
+          "black": 551
+        },
+        {
+          "san": "c5",
+          "white": 899,
+          "draws": 910,
+          "black": 496
+        },
+        {
+          "san": "c6",
+          "white": 243,
+          "draws": 210,
+          "black": 157
+        },
+        {
+          "san": "Nc6",
+          "white": 148,
+          "draws": 94,
+          "black": 68
+        },
+        {
+          "san": "Qe8",
+          "white": 28,
+          "draws": 35,
+          "black": 20
+        },
+        {
+          "san": "a5",
+          "white": 28,
+          "draws": 15,
+          "black": 18
+        },
+        {
+          "san": "a6",
+          "white": 22,
+          "draws": 19,
+          "black": 17
+        },
+        {
+          "san": "b6",
+          "white": 15,
+          "draws": 9,
+          "black": 4
+        },
+        {
+          "san": "Re8",
+          "white": 5,
+          "draws": 5,
+          "black": 1
+        }
+      ]
+    }
+  },
+  "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5": {
+    "evaluation": {
+      "centipawns": 51,
+      "depth": 60
+    },
+    "masters": {
+      "white": 15628,
+      "draws": 19012,
+      "black": 9333,
+      "moves": [
+        {
+          "san": "O-O",
+          "white": 10727,
+          "draws": 12840,
+          "black": 6244
+        },
+        {
+          "san": "Be3",
+          "white": 2520,
+          "draws": 2478,
+          "black": 1298
+        },
+        {
+          "san": "d5",
+          "white": 1850,
+          "draws": 1851,
+          "black": 1240
+        },
+        {
+          "san": "dxe5",
+          "white": 506,
+          "draws": 1811,
+          "black": 528
+        },
+        {
+          "san": "Bg5",
+          "white": 24,
+          "draws": 24,
+          "black": 21
+        },
+        {
+          "san": "h3",
+          "white": 1,
+          "draws": 4,
+          "black": 1
+        },
+        {
+          "san": "Rf1",
+          "white": 0,
+          "draws": 2,
+          "black": 0
+        },
+        {
+          "san": "Kf1",
+          "white": 0,
+          "draws": 1,
+          "black": 0
+        },
+        {
+          "san": "Qb3",
+          "white": 0,
+          "draws": 0,
+          "black": 1
+        },
+        {
+          "san": "a4",
+          "white": 0,
+          "draws": 1,
+          "black": 0
+        }
+      ]
+    }
+  }
+}
