@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 import { findOpening } from '../src/openings';
 import { parsePosition, type Position } from '../src/position';
 import { buildFactsPrompt, buildMovePrompt, buildMovesOnlyPrompt } from '../src/prompt';
-import { PAGE_TEXT, PAGE_URL } from './fixtures';
 
 function createPosition(moves: string): Position {
   const position = parsePosition(moves.replaceAll(' ', ','));
@@ -18,13 +17,10 @@ describe('buildMovePrompt', () => {
     const prompt = buildMovePrompt({
       opening,
       position: createPosition('e4 e5 Nf3 Nc6 Bc4'),
-      notes: {
-        note: { text: PAGE_TEXT, sourceUrl: PAGE_URL },
-        evaluation: { centipawns: 7, depth: 55 },
-        isComplete: true,
-      },
+      evaluation: { centipawns: 7, depth: 55 },
     });
 
+    expect(prompt).not.toContain('Wikibooks');
     expect(prompt).toMatchSnapshot();
   });
 });

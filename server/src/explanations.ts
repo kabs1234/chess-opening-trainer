@@ -7,7 +7,7 @@ import { findPositionData } from './positionData';
 import { buildFactsPrompt, buildMovePrompt, buildMovesOnlyPrompt, buildOpeningPrompt } from './prompt';
 import type { KeyValueStore } from './store';
 
-const CACHE_PREFIX = 'explanation:v3:';
+const CACHE_PREFIX = 'explanation:v4:';
 const USAGE_PREFIX = 'usage:v1:';
 const SECONDS_PER_DAY = 24 * 60 * 60;
 const FULL_SOURCES_CACHE_SECONDS = 180 * SECONDS_PER_DAY;
@@ -20,8 +20,8 @@ const PIECE_MOVE_PATTERN = /\b(?:O-O-O|O-O|[KQRBN][a-h]?[1-8]?x?[a-h][1-8]|[a-h]
 const Scope = { Move: 'move', Opening: 'opening' } as const;
 type Scope = (typeof Scope)[keyof typeof Scope];
 
-const Mode = { Mixed: 'mixed', Moves: 'moves', Facts: 'facts' } as const;
-type Mode = (typeof Mode)[keyof typeof Mode];
+export const Mode = { Mixed: 'mixed', Moves: 'moves', Facts: 'facts' } as const;
+export type Mode = (typeof Mode)[keyof typeof Mode];
 
 export type ExplanationRequest = {
   readonly openingId: string;
@@ -99,13 +99,13 @@ async function buildPrompt(
   }
   const notes = await loadNotes(position, store);
   return {
-    text: buildMovePrompt({ opening, position, notes }),
+    text: buildMovePrompt({ opening, position, evaluation: notes?.evaluation }),
     cacheSeconds: notes?.isComplete ? FULL_SOURCES_CACHE_SECONDS : PARTIAL_SOURCES_CACHE_SECONDS,
     hasSources: true,
   };
 }
 
-function gatherFacts({ moves }: Position): ReadonlyArray<string> {
+export function gatherFacts({ moves }: Position): ReadonlyArray<string> {
   return describeFacts(moves, { before: findPositionData(moves.slice(0, -1)), after: findPositionData(moves) });
 }
 

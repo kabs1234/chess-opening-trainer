@@ -13,15 +13,23 @@ export type Note = {
   readonly sourceUrl: string;
 };
 
-export async function fetchNote({ moves }: Position): Promise<Note | null> {
+export async function fetchNote(position: Position): Promise<Note | null> {
+  const page = await fetchPage(position);
+  const text = page === null ? undefined : buildExcerpt(page.text);
+  return page === null || text === undefined ? null : { text, sourceUrl: page.sourceUrl };
+}
+
+export async function fetchArticle(position: Position): Promise<Note | null> {
+  const page = await fetchPage(position);
+  return page === null ? null : { text: buildArticle(page.text), sourceUrl: page.sourceUrl };
+}
+
+async function fetchPage({ moves }: Position): Promise<Note | null> {
   const response = requireSuccess(await fetchSource(buildApiUrl(moves)));
   const page = readFirst(readField(readField(await response.json(), 'query'), 'pages'));
   const extract = readField(page, 'extract');
   const sourceUrl = readField(page, 'fullurl');
-  if (typeof extract !== 'string' || typeof sourceUrl !== 'string') return null;
-
-  const text = buildExcerpt(extract);
-  return text === undefined ? null : { text, sourceUrl };
+  return typeof extract === 'string' && typeof sourceUrl === 'string' ? { text: extract, sourceUrl } : null;
 }
 
 function buildApiUrl(moves: ReadonlyArray<string>): URL {
@@ -46,6 +54,10 @@ export function buildPageTitle(moves: ReadonlyArray<string>): string {
     return `${moveNumber}${separator}${move.replace(/[+#]$/, '')}`;
   });
   return [ROOT_TITLE, ...segments].join('/');
+}
+
+export function buildArticle(pageText: string): string {
+  return readOpeningParagraphs(pageText).join('\n\n');
 }
 
 export function buildExcerpt(pageText: string): string | undefined {

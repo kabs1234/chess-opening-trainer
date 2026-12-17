@@ -1,5 +1,5 @@
 import { Chess, type Color, type PieceSymbol, type Square } from 'chess.js';
-import type { PositionNotes } from './notes';
+import type { Evaluation } from './lichess';
 import { findMoveIdea, type Opening } from './openings';
 import type { Position } from './position';
 import { describeEvaluation, PIECE_NAMES } from './wording';
@@ -16,17 +16,16 @@ ${STYLE_RULES}`;
 type MoveSources = {
   readonly opening: Opening;
   readonly position: Position;
-  readonly notes: PositionNotes | undefined;
+  readonly evaluation: Evaluation | null | undefined;
 };
 
-export function buildMovePrompt({ opening, position, notes }: MoveSources): string {
+export function buildMovePrompt({ opening, position, evaluation }: MoveSources): string {
   const { moves } = position;
   const sources = [
     `Plan of the opening: ${opening.idea}`,
     `Purpose of the move: ${findMoveIdea(moves) ?? 'not described'}`,
     ...describeMovedPiece(moves),
-    ...(notes?.evaluation ? [describeEvaluation(notes.evaluation)] : []),
-    ...(notes?.note ? [`Background from Wikibooks, which may describe other variations: ${notes.note.text}`] : []),
+    ...(evaluation ? [describeEvaluation(evaluation)] : []),
   ];
   return `You are a chess coach for club beginners. The student plays ${opening.side} in the ${opening.name}. The move to explain is ${formatMove(moves)}, played by ${describeMover(moves)}. Moves so far: ${moves.join(' ')}.
 

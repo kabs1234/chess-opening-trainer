@@ -18,6 +18,5 @@ Plan of the opening: White develops quickly, castles and points the c4 bishop at
 Purpose of the move: The bishop aims at f7, which only the king defends, and controls d5. White is now ready to castle.
 The moved piece attacks: pawn f7
 The moved piece defends: pawn a2
-Stockfish, depth 55: +0.07 from White's point of view
-Background from Wikibooks, which may describe other variations: White develops the bishop to a good square where it controls a valuable diagonal and eyes f7."
+Stockfish, depth 55: +0.07 from White's point of view"
 `;

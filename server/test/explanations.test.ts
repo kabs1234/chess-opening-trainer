@@ -31,7 +31,7 @@ describe('GET /v1/explanations', () => {
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({ text: 'The bishop aims at f7.' });
     const [prompt] = readPrompts(fetchStub);
-    expect(prompt).toContain(PAGE_TEXT);
+    expect(prompt).not.toContain(PAGE_TEXT);
     expect(prompt).toContain('points the c4 bishop at f7');
     expect(prompt).toContain('+0.07');
     expect(prompt).toContain('attacks: pawn f7');

@@ -1,10 +1,20 @@
 import { describe, expect, it } from 'vitest';
-import { buildExcerpt, buildPageTitle } from '../src/wikibooks';
+import { buildArticle, buildExcerpt, buildPageTitle } from '../src/wikibooks';
 
 describe('buildPageTitle', () => {
   it('numbers the moves and leaves out check marks', () => {
     expect(buildPageTitle(['e4', 'c5', 'Nf3', 'd6', 'Bb5+'])).toBe(
       'Chess Opening Theory/1. e4/1...c5/2. Nf3/2...d6/3. Bb5',
+    );
+  });
+});
+
+describe('buildArticle', () => {
+  it('keeps every paragraph before the theory table, however long', () => {
+    const paragraph = 'Black answers in the centre. '.repeat(40).trim();
+
+    expect(buildArticle(`== Move ==\n${paragraph}\n\n${paragraph}\n\n== Theory table ==\n1. e4 e5`)).toBe(
+      `${paragraph}\n\n${paragraph}`,
     );
   });
 });
