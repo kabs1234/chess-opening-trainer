@@ -7,7 +7,9 @@
     "deploy": "wrangler deploy",
     "test": "vitest run",
     "typecheck": "tsc --noEmit && tsc --noEmit -p scripts",
-    "collect": "tsx scripts/collect-position-data.ts"
+    "collect": "tsx scripts/collect-position-data.ts",
+    "evaluate": "tsx --env-file-if-exists=../.env scripts/evaluate.ts",
+    "demo": "tsx --env-file-if-exists=../.env scripts/demo.ts"
   },
   "dependencies": {
     "chess.js": "1.4.0",
