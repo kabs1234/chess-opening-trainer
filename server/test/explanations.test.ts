@@ -3,6 +3,7 @@ import worker, { type Env } from '../src/index';
 import { createEnv, createGeminiAnswer, createToken, PAGE_TEXT, stubUpstreams, workingUpstreams } from './fixtures';
 
 const ITALIAN_BISHOP = 'opening=italian&scope=move&moves=e4,e5,Nf3,Nc6,Bc4';
+const MOVES_MODE = `${ITALIAN_BISHOP}&mode=moves`;
 
 type RequestOptions = { readonly token?: string | undefined; readonly query?: string };
 
@@ -83,6 +84,8 @@ describe('GET /v1/explanations', () => {
     'opening=italian&scope=poem&moves=e4',
     'opening=italian&scope=move',
     'opening=italian&scope=move&moves=a4',
+    'opening=italian&scope=move&moves=e4&mode=poem',
+    'opening=italian&scope=opening&moves=e4&mode=moves',
   ])(
     'rejects %s',
     async (query) => {
@@ -128,5 +131,36 @@ describe('GET /v1/explanations', () => {
 
     expect(response.status).toBe(429);
     expect(await response.json()).toMatchObject({ code: 'DAILY_LIMIT_REACHED' });
+  });
+
+  it('asks no other source in the moves mode', async () => {
+    const fetchStub = stubUpstreams(workingUpstreams);
+
+    const response = await requestExplanation(createEnv(), { token: await createToken(), query: MOVES_MODE });
+
+    expect(response.status).toBe(200);
+    const hostnames = fetchStub.mock.calls.map(([url]) => new URL(url).hostname);
+    expect(hostnames).not.toContain('lichess.org');
+    expect(hostnames).not.toContain('en.wikibooks.org');
+    expect(readPrompts(fetchStub)[0]).not.toContain('Italian Game');
+  });
+
+  it('keeps unknown moves in the answers of the moves mode', async () => {
+    stubUpstreams({ ...workingUpstreams, gemini: () => createGeminiAnswer('Next comes Qxh7, winning.') });
+
+    const response = await requestExplanation(createEnv(), { token: await createToken(), query: MOVES_MODE });
+
+    expect(await response.json()).toEqual({ text: 'Next comes Qxh7, winning.' });
+  });
+
+  it('stores the answers of each mode separately', async () => {
+    const fetchStub = stubUpstreams(workingUpstreams);
+    const env = createEnv();
+    const token = await createToken();
+
+    await requestExplanation(env, { token });
+    await requestExplanation(env, { token, query: MOVES_MODE });
+
+    expect(readPrompts(fetchStub)).toHaveLength(2);
   });
 });

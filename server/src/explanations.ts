@@ -2,7 +2,7 @@ import { generateText, type GeminiSettings } from './gemini';
 import { loadNotes } from './notes';
 import { findMoveIdea, findOpening, type Opening } from './openings';
 import { parsePosition, type Position } from './position';
-import { buildMovePrompt, buildOpeningPrompt } from './prompt';
+import { buildMovePrompt, buildMovesOnlyPrompt, buildOpeningPrompt } from './prompt';
 import type { KeyValueStore } from './store';
 
 const CACHE_PREFIX = 'explanation:v3:';
@@ -18,10 +18,14 @@ const PIECE_MOVE_PATTERN = /\b(?:O-O-O|O-O|[KQRBN][a-h]?[1-8]?x?[a-h][1-8]|[a-h]
 const Scope = { Move: 'move', Opening: 'opening' } as const;
 type Scope = (typeof Scope)[keyof typeof Scope];
 
+const Mode = { Mixed: 'mixed', Moves: 'moves' } as const;
+type Mode = (typeof Mode)[keyof typeof Mode];
+
 export type ExplanationRequest = {
   readonly openingId: string;
   readonly opening: Opening;
   readonly scope: Scope;
+  readonly mode: Mode;
   readonly position: Position;
 };
 
@@ -32,33 +36,40 @@ export type ExplanationResult =
   | { readonly kind: 'dailyLimitReached' }
   | { readonly kind: 'unavailable' };
 
-type Prompt = { readonly text: string; readonly cacheSeconds: number };
+type Prompt = { readonly text: string; readonly cacheSeconds: number; readonly hasSources: boolean };
 
 export function parseExplanationRequest(searchParams: URLSearchParams): ExplanationRequest | undefined {
   const openingId = searchParams.get('opening') ?? '';
   const opening = findOpening(openingId);
   const scope = Object.values(Scope).find((value) => value === searchParams.get('scope'));
+  const mode = Object.values(Mode).find((value) => value === (searchParams.get('mode') ?? Mode.Mixed));
   const position = parsePosition(searchParams.get('moves'));
-  if (!opening || !scope || !position || findMoveIdea(position.moves) === undefined) return undefined;
+  if (!opening || !scope || !mode || !position || findMoveIdea(position.moves) === undefined) return undefined;
+  if (scope === Scope.Opening && mode !== Mode.Mixed) return undefined;
 
-  return { openingId, opening, scope, position };
+  return { openingId, opening, scope, mode, position };
 }
 
 export async function loadExplanation(
   request: ExplanationRequest,
   { env, userId }: { readonly env: ExplanationEnv; readonly userId: string },
 ): Promise<ExplanationResult> {
-  const cacheKey = `${CACHE_PREFIX}${request.openingId}:${request.scope}:${request.position.moves.join(' ')}`;
+  const cacheKey = buildCacheKey(request);
   const cached = await env.NOTES.get(cacheKey);
   if (cached !== null) return { kind: 'explained', text: cached };
   if (!(await reserveGeneration(userId, env.NOTES))) return { kind: 'dailyLimitReached' };
 
   const prompt = await buildPrompt(request, env.NOTES);
-  const text = await generateCheckedText(prompt.text, env);
+  const text = await generateCheckedText(prompt, env);
   if (text === undefined) return { kind: 'unavailable' };
 
   await env.NOTES.put(cacheKey, text, { expirationTtl: prompt.cacheSeconds });
   return { kind: 'explained', text };
+}
+
+function buildCacheKey({ openingId, scope, mode, position }: ExplanationRequest): string {
+  const modePrefix = mode === Mode.Mixed ? '' : `${mode}:`;
+  return `${CACHE_PREFIX}${modePrefix}${openingId}:${scope}:${position.moves.join(' ')}`;
 }
 
 async function reserveGeneration(userId: string, store: KeyValueStore): Promise<boolean> {
@@ -71,22 +82,29 @@ async function reserveGeneration(userId: string, store: KeyValueStore): Promise<
   return true;
 }
 
-async function buildPrompt({ opening, scope, position }: ExplanationRequest, store: KeyValueStore): Promise<Prompt> {
+async function buildPrompt(
+  { opening, scope, mode, position }: ExplanationRequest,
+  store: KeyValueStore,
+): Promise<Prompt> {
+  if (mode === Mode.Moves) {
+    return { text: buildMovesOnlyPrompt(position), cacheSeconds: FULL_SOURCES_CACHE_SECONDS, hasSources: false };
+  }
   if (scope === Scope.Opening) {
-    return { text: buildOpeningPrompt(opening, position), cacheSeconds: FULL_SOURCES_CACHE_SECONDS };
+    return { text: buildOpeningPrompt(opening, position), cacheSeconds: FULL_SOURCES_CACHE_SECONDS, hasSources: true };
   }
   const notes = await loadNotes(position, store);
   return {
     text: buildMovePrompt({ opening, position, notes }),
     cacheSeconds: notes?.isComplete ? FULL_SOURCES_CACHE_SECONDS : PARTIAL_SOURCES_CACHE_SECONDS,
+    hasSources: true,
   };
 }
 
-async function generateCheckedText(prompt: string, settings: GeminiSettings): Promise<string | undefined> {
+async function generateCheckedText(prompt: Prompt, settings: GeminiSettings): Promise<string | undefined> {
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
     try {
-      const text = await generateText(prompt, settings);
-      const inventedMoves = findInventedMoves(text, prompt);
+      const text = await generateText(prompt.text, settings);
+      const inventedMoves = prompt.hasSources ? findInventedMoves(text, prompt.text) : [];
       if (text !== '' && inventedMoves.length === 0) return text;
       console.warn('Answer rejected', inventedMoves.join(' ') || 'empty');
     } catch (error: unknown) {
