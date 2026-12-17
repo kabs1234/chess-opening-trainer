@@ -68,7 +68,7 @@ function quoteExcerpt(text: string): string {
     .split('\n')
     .slice(0, MAX_REFERENCE_PARAGRAPHS)
     .filter((paragraph) => !paragraph.endsWith(':'))
-    .map((paragraph) => `> ${paragraph}`)
+    .map((paragraph) => `> ${paragraph.replace(/^(\d+)\. /, '$1\\. ')}`)
     .join('\n>\n');
 }
 

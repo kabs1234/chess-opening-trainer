@@ -130,4 +130,4 @@ Next, you should aim to let White build a big centre, then hit it with your move
 
 > White has an expansive pawn trio which Black is planning on attacking. White must brace himself because Black's counteroffensive in the centre of the board is about to start with ...e5.
 >
-> 6. Be2 is far and away the main move. White prepares to castle, and prevents ...Bg4 from pinning the knight. Black then begins their counter-offensive.
+> 6\. Be2 is far and away the main move. White prepares to castle, and prevents ...Bg4 from pinning the knight. Black then begins their counter-offensive.
